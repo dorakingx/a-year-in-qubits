@@ -60,12 +60,6 @@ const between = (html, name, body) => {
   return `${html.slice(0, html.indexOf(a) + a.length)}\n${body}\n${html.slice(html.indexOf(b))}`;
 };
 
-// One number in print with its red pen. The strokes taper like a real pen, so they are filled shapes.
-const STROKE = {
-  wrong: 'M0 15.5C22 10 48 11.5 72 6.5C84 4 93 2.2 100 0.6L99.4 4.4C92 6.6 84 8.6 73 10.8C48 15.6 24 14.6 1 18.4Z',
-  incomplete: 'M0 7C24 4.6 50 4.8 74 6.4C84 7 93 5 100 3.6L99.6 6.6C92 9 83 11 73 10.4C50 9 24 9.4 .8 10.4Z',
-};
-const markHtml = (n, tag = 'span') => `<${tag} class="mark ${n.mark}" style="--len:${n.shown.length};--pen:${n.pen.length}"><span class="num">${esc(n.shown)}<svg viewBox="0 0 100 19" preserveAspectRatio="none" aria-hidden="true"><path d="${STROKE[n.mark]}"/></svg></span><span class="vh">, corrected: </span><span class="pen">${esc(n.pen)}</span></${tag}>`;
 const work = JSON.parse(read('docs/data/projects.json'));
 const code = JSON.parse(read('docs/data/code-205.json'));
 const brief = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
@@ -89,14 +83,12 @@ ${mine.map(rowHtml).join('\n')}
 const indexHtml = span.map(monthHtml).join('\n');
 const ring = (checks, cls) => `<path class="${cls}" d="${checks.map((c) => `M${c.map((q) => `${code.at[q][1]} ${code.at[q][0]}`).join('L')}${c.length > 2 ? 'Z' : ''}`).join('')}"/>`;
 const codeHtml = `      <svg viewBox="-.6 -.6 23.2 16.2" role="img" aria-label="The real layout of the code: 205 qubits as dots, joined by the checks that watch over them">${ring(code.x, 'x')}${ring(code.z, 'z')}<path class="q" d="${code.at.map(([x, y]) => `M${y} ${x}h0`).join('')}"/></svg>`;
-const wrongHtml = ['output-graphs', 'raw-qft-distance', 'q11-emergency'].map((id) => data.entries.find((e) => e.id === id)).map((e) => `      <li>${markHtml(e.number)}<p>${esc(e.number.claim)} ${esc(e.number.correction)}</p></li>`).join('\n');
 
 const out = new Map();
 let page = read('docs/index.html');
 page = between(page, 'bars', work.projects.map(barHtml).join('\n'));
 page = between(page, 'code', codeHtml);
 page = between(page, 'list', indexHtml);
-page = between(page, 'wrong', wrongHtml);
 for (const p of work.projects.filter((x) => x.featured)) {
   page = between(page, `when-${p.id}`, `    <p class=\"when\"><time datetime=\"${p.date}\">${brief(p.date)}</time></p>`);
 }

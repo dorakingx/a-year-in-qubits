@@ -1,6 +1,5 @@
-/* Neutral ground so that the projects bring the colour. The one accent marks what is selected or corrected. */
+/* Neutral ground so that the projects bring the colour. The one accent marks what is selected. */
 @font-face { font-family: Archivo; font-weight: 100 900; font-stretch: 62% 125%; src: url(fonts/archivo-latin-wdth-normal.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: "Reenie Beanie"; src: url(fonts/reenie-beanie-latin-400-normal.woff2) format("woff2"); font-display: swap; }
 :root {
   color-scheme: light dark;
   --ground: #e6e8eb; --paper: #fff; --ink: #14161b; --soft: #555b66; --line: #b9bec7; --quiet: #7f8591; --accent: #e8380d; --accent-text: #b92805; --on-accent: #fff; --dark: #14161b;
@@ -95,7 +94,7 @@ h2 { font-size: var(--title); line-height: 1.04; letter-spacing: -.035em; }
 .ticks .none::before { background: none; box-shadow: inset 0 0 0 1.5px var(--quiet); }
 .ticks .on::before { background: var(--accent); } .ticks .on.none::before { background: none; box-shadow: inset 0 0 0 2px var(--accent); }
 .ticks small { position: absolute; top: calc(100% + .12rem); left: 0; font: 450 .82rem/1.2 Archivo; color: var(--soft); }
-.work, .month { scroll-margin-top: 5.6rem; } .mistakes, .selected { scroll-margin-top: 4rem; }
+.work, .month { scroll-margin-top: 5.6rem; } .selected { scroll-margin-top: 4rem; }
 
 /* ---------- selected work ---------- */
 .selected { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(3.5rem, 8vw, 7.5rem) var(--gap); padding-top: clamp(5rem, 11vw, 10rem); }
@@ -172,19 +171,6 @@ p, .what { text-wrap: pretty; }
 .what { display: block; margin-top: .4rem; line-height: 1.35; }
 .won { display: block; font-weight: 640; color: var(--accent-text); margin-top: .3rem; line-height: 1.3; }
 .meta2 { display: flex; flex-wrap: wrap; gap: 0 1rem; color: var(--soft); margin-top: .3rem; }
-/* ---------- mistakes ---------- */
-.mistakes { background: var(--paper); margin-top: clamp(6rem, 13vw, 12rem); padding: clamp(4rem, 9vw, 8rem) 0; }
-.mistakes ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.5rem var(--gap); margin-top: clamp(2.5rem, 5vw, 4.5rem); }
-.mistakes li { container-type: inline-size; }
-.mistakes p { margin-top: 1.1rem; max-width: 24rem; }
-.mark { display: block; --fs: min(10rem, 100cqw / (var(--len) * .56)); }
-.num { display: inline-block; position: relative; font-size: 9.5rem; font-size: min(9.5rem, 100cqw / 3.1); line-height: .8; font-weight: 800; font-stretch: 78%; letter-spacing: -.02em; white-space: nowrap; }
-.num svg { position: absolute; left: -3%; top: 32%; width: 109%; height: .27em; max-width: none; fill: var(--accent); overflow: visible; }
-.incomplete .num svg { top: 98%; }
-.mistakes .pen { display: flex; align-items: flex-start; height: min(6rem, 27cqw); }
-.mistakes li:first-child .pen { font-size: min(6.6rem, 30cqw); }
-.pen { display: block; color: var(--accent); font: min(4.6rem, 21cqw)/.9 "Reenie Beanie", cursive; word-spacing: -.12em; -webkit-text-stroke: .022em currentColor; margin: .55rem 0 0 1.4rem; white-space: nowrap; rotate: -3deg; transform-origin: 0 50%; }
-
 footer { padding: clamp(5rem, 11vw, 10rem) 0 3rem; }
 .end { font-size: var(--display); font-weight: 640; line-height: .9; letter-spacing: -.055em; margin: 0 0 1.6rem -.05em; }
 .fine { color: var(--soft); max-width: 46rem; }
@@ -195,7 +181,7 @@ footer .fine { margin-top: 1.4rem; }
 @media (max-width: 60rem) {
   .hero { display: flex; flex-direction: column; height: auto; min-height: 0; max-height: none; }
   .hero h1 { font-size: clamp(2.9rem, 14.2vw, 7rem); margin-bottom: .5rem; max-width: 7.4em; } .kinds { margin: 0 0 .8rem; } .tag span { display: none; } .tag { padding-inline: clamp(1.25rem, 3vw, 3rem) 1rem; } .mistakes .pen { height: auto; } .mistakes li:first-child .pen { margin-top: -.35rem; }
-  .strip .wrap { grid-template-columns: 1fr; gap: 0; height: auto; padding-top: .5rem; } .strip nav { display: none; } .work, .month { scroll-margin-top: 6.6rem; } .mistakes, .selected { scroll-margin-top: 5.4rem; } .month h3 { top: auto; } .mistakes p { margin-top: 1.4rem; }
+  .strip .wrap { grid-template-columns: 1fr; gap: 0; height: auto; padding-top: .5rem; } .strip nav { display: none; } .work, .month { scroll-margin-top: 6.6rem; } .selected { scroll-margin-top: 5.4rem; } .month h3 { top: auto; } .mistakes p { margin-top: 1.4rem; }
   .stage { align-self: stretch; margin-inline: calc(50% - 50vw); border-radius: 0; } .stage { flex: none; height: clamp(8.5rem, 100svh - 33rem, 62.5vw); } .legend { display: none; } .play { align-self: flex-end; flex: none; margin: -3.4rem 0 .65rem; }
   .now { align-self: stretch; padding: 1.1rem 0 0; position: relative; } .now .step { position: absolute; right: 0; top: 1.55rem; } .now h2 { padding-right: 6.5rem; min-height: 2.1em; display: flex; align-items: center; } .now p { max-width: none; } .now .meta { margin-top: .5rem; }
   .now h2 { margin-bottom: .3rem; font-size: 1.75rem; }
@@ -212,8 +198,6 @@ footer .fine { margin-top: 1.4rem; }
   .list { grid-template-columns: 1fr; gap: 1.5rem; } .list a { grid-template-columns: 7.5rem 1fr; gap: 1rem; } .list strong { font-size: 1.3rem; }
   .list img { margin-bottom: .6rem; }
   .list strong { font-size: 1.2rem; }
-  .mistakes ul { grid-template-columns: minmax(0, 1fr); }
-  .num { font-size: min(8rem, 100cqw / 3.4); }
 }
 
 /* ---------- sources and methods page ---------- */

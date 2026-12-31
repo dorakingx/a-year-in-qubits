@@ -104,6 +104,6 @@ Screens were captured on 31 December 2026 or come from each project's own page. 
 
 ## Credits
 
-A project by Doraking. Claude Code and ChatGPT assisted with implementation, writing and checks against the linked sources. Archivo and Reenie Beanie are used under the SIL Open Font License. Their license texts are in `docs/fonts/`.
+A project by Doraking. Claude Code and ChatGPT assisted with implementation, writing and checks against the linked sources. Archivo is used under the SIL Open Font License. Their license texts are in `docs/fonts/`.
 
 This repository provides public source for the DEV New Year Challenge. No additional license is granted for the original project code. Third-party packages and fonts keep their respective licenses.
