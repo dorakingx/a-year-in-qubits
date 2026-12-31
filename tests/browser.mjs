@@ -94,10 +94,24 @@ await check('the year scrubs by keyboard, mouse and touch position', { ...deskto
   await page.waitForFunction(() => document.querySelector('#screen').src.endsWith('img/clauseguard.webp'));
 });
 
-await check('the opening run ends on QSimCity', desktop, async (page) => {
+await check('the slideshow moves at a steady pace, wraps after December, and can be stopped', desktop, async (page) => {
   await page.goto(base);
-  await page.waitForFunction(() => document.querySelector('#name').textContent !== 'QSimCity', null, { timeout: 5000 });
-  await page.waitForFunction(() => document.querySelector('#name').textContent === 'QSimCity' && document.querySelector('#screen').src.endsWith('img/qsimcity.webp'), null, { timeout: 6000 });
+  await page.evaluate(() => { window.turns = []; new MutationObserver(() => turns.push([performance.now(), document.querySelector('#name').textContent])).observe(document.querySelector('#name'), { childList: true }); });
+  await page.waitForFunction(() => turns.length === 3, null, { timeout: 14000 });
+  const turns = await page.evaluate(() => window.turns);
+  assert.deepEqual(turns.map((t) => t[1]), ['Paper2Proof', 'PlanRace', 'PortVerdict']);
+  for (const k of [1, 2]) assert.ok(Math.abs(turns[k][0] - turns[k - 1][0] - 3000) < 500, `gap ${turns[k][0] - turns[k - 1][0]}`);
+  await page.locator('#scrub').fill('35');
+  assert.equal(await at(page), 'ClauseGuard');
+  await page.waitForTimeout(3600);
+  assert.equal(await at(page), 'ClauseGuard', 'waits while the slider has keyboard focus');
+  await page.evaluate(() => document.activeElement.blur());
+  await page.waitForFunction(() => document.querySelector('#name').textContent === 'iQuHACK: Superquantum', null, { timeout: 9000 });
+  await page.click('#play');
+  assert.equal(await page.getAttribute('#play', 'aria-label'), 'Play the slideshow');
+  const held = await at(page);
+  await page.waitForTimeout(3600);
+  assert.equal(await at(page), held);
 });
 
 await check('the pinned year lights the project in view and goes to any other', { ...desktop, reducedMotion: 'reduce' }, async (page) => {
@@ -174,8 +188,9 @@ await check('everything is readable without JavaScript', { ...desktop, javaScrip
 
 await check('reduced motion keeps the page still', { ...desktop, reducedMotion: 'reduce' }, async (page) => {
   await open(page);
-  await page.waitForTimeout(1200);
+  await page.waitForTimeout(3600);
   assert.equal(await at(page), 'QSimCity');
+  assert.equal(await page.getAttribute('#play', 'aria-label'), 'Play the slideshow');
 });
 
 // Gemini path with a stubbed reply. No request leaves this machine.

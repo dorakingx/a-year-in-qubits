@@ -47,6 +47,8 @@ h2 { font-size: var(--title); line-height: 1.04; letter-spacing: -.035em; }
 .tag { position: absolute; left: 0; top: 0; max-width: 100%; background: #c62d06; color: #fff; font-weight: 640; line-height: 1.25; padding: .55rem .9rem; }
 .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .stage[data-whole] { background: var(--whole); } .stage[data-whole] img { object-fit: contain; }
+.play { grid-area: 1 / 5 / 3 / 13; place-self: end; z-index: 1; margin: .75rem; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 4px; background: rgb(16 17 20 / .78); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.play[hidden] { display: none; } .play:hover { background: #101114; } .play svg { width: 1.5rem; fill: currentColor; } .play .go, .play.off .pause { display: none; } .play.off .go { display: inline; }
 .now { grid-area: 2 / 1 / 3 / 5; align-self: end; padding-right: 4%; }
 .now .meta { margin-top: .7rem; } #what { min-height: 3lh; }
 .now h2 { margin-bottom: .5rem; font-size: clamp(1.75rem, 2.2vw, 2.5rem); }
@@ -191,8 +193,8 @@ footer .fine { margin-top: 1.4rem; }
   .hero { display: flex; flex-direction: column; height: auto; min-height: 0; max-height: none; }
   .hero h1 { font-size: clamp(2.9rem, 14.2vw, 7rem); margin-bottom: .5rem; max-width: 7.4em; } .kinds { margin: 0 0 .8rem; } .tag span { display: none; } .tag { padding-inline: clamp(1.25rem, 3vw, 3rem) 1rem; } .mistakes .pen { height: auto; } .mistakes li:first-child .pen { margin-top: -.35rem; }
   .strip .wrap { grid-template-columns: 1fr; gap: 0; height: auto; padding-top: .5rem; } .strip nav { display: none; } .work, .month { scroll-margin-top: 6.6rem; } .mistakes, .selected { scroll-margin-top: 5.4rem; } .month h3 { top: auto; } .mistakes p { margin-top: 1.4rem; }
-  .stage { align-self: stretch; margin-inline: calc(50% - 50vw); border-radius: 0; } .stage { flex: none; height: clamp(8.5rem, 100svh - 33rem, 62.5vw); } .legend { display: none; }
-  .now { align-self: stretch; padding: 1.1rem 0 0; position: relative; } .now .step { position: absolute; right: 0; top: .7rem; } .now h2 { padding-right: 6.5rem; min-height: 2.75rem; } .now p { max-width: none; } .now .meta { margin-top: .5rem; }
+  .stage { align-self: stretch; margin-inline: calc(50% - 50vw); border-radius: 0; } .stage { flex: none; height: clamp(8.5rem, 100svh - 33rem, 62.5vw); } .legend { display: none; } .play { align-self: flex-end; flex: none; margin: -3.4rem 0 .65rem; }
+  .now { align-self: stretch; padding: 1.1rem 0 0; position: relative; } .now .step { position: absolute; right: 0; top: 1.55rem; } .now h2 { padding-right: 6.5rem; min-height: 2.1em; display: flex; align-items: center; } .now p { max-width: none; } .now .meta { margin-top: .5rem; }
   .now h2 { margin-bottom: .3rem; font-size: 1.75rem; }
   .hint { display: block; margin-top: .8rem; gap: .1rem .9em; } .meta { gap: 1rem; } .meta > * { white-space: nowrap; } .year { margin-top: 1.1rem; height: 7.7rem; }
   .bars b { font-size: .88rem; font-stretch: 62%; } .stage img { object-position: 50% 0; }

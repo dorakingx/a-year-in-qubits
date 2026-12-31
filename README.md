@@ -4,7 +4,7 @@
 
 [![36 things I built in 2026, above a wall of project screens](docs/og.png)](https://a-year-in-qubits.vercel.app/)
 
-The 36 things Doraking built in 2026: quantum software, AI tools and onchain experiments. Drag through the year and the real screens go by. A second page keeps eight sourced notes, a small experiment about gate errors, and what each result does not show.
+The 36 things Doraking built in 2026: quantum software, AI tools and onchain experiments. The first screen moves through them one by one, and you can drag to any of them. A second page keeps eight sourced notes, a small experiment about gate errors, and what each result does not show.
 
 The site is plain HTML, CSS and JavaScript in `docs/`. It has no build step, loads nothing from other hosts and uses relative URLs, so it can run on any static host.
 

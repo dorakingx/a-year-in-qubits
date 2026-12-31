@@ -8,10 +8,10 @@ const { projects, kinds } = await (await fetch(new URL('../data/projects.json', 
 // ---------- the year: one bar per project, one real screen at a time ----------
 const bars = [...document.querySelectorAll('.bars .bar')], scrub = $('#scrub'), screen = $('#screen'), stage = $('#stage'), box = $('#yearbar');
 const day = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
-let at = Number(scrub.value), settle, touched = false;
+let at = Number(scrub.value), settle;
 const small = new Map(projects.map((p) => [p.id, Object.assign(new Image(), { decoding: 'async' })]));
 
-function show(i, sharp = true) {
+function show(i, ready = false) {
   at = i;
   const p = projects[i];
   bars.forEach((b, k) => b.classList.toggle('on', k === i));
@@ -30,21 +30,22 @@ function show(i, sharp = true) {
   const whole = { 'code-205': '#16181d', 'llm-vqc': '#fff' }[p.id];
   stage.toggleAttribute('data-whole', !!whole);
   stage.style.setProperty('--whole', whole ?? '');
-  screen.src = `img/${p.id}-s.webp`;
+  screen.src = `img/${p.id}${ready ? '' : '-s'}.webp`;
   screen.alt = `${p.name} on screen`;
   clearTimeout(settle);
+  if (ready) return;
   // The light image follows the finger. The sharp one replaces it once the hand rests.
   settle = setTimeout(async () => {
     const big = new Image();
     big.src = `img/${p.id}.webp`;
     try { await big.decode(); if (at === i) screen.src = big.src; } catch { /* the light image stays */ }
-  }, sharp ? 140 : 400);
+  }, 140);
 }
 const from = (ev) => {
   const r = box.getBoundingClientRect();
   return Math.max(0, Math.min(projects.length - 1, Math.floor(((ev.clientX - r.left) / r.width) * projects.length)));
 };
-const take = () => { touched = true; box.classList.add('used'); };
+const take = () => box.classList.add('used');
 scrub.hidden = false;
 $('.step').hidden = false;
 for (const [id, d] of [['#prev', -1], ['#next', 1]]) $(id).addEventListener('click', () => { take(); show((at + d + projects.length) % projects.length); });
@@ -104,15 +105,34 @@ for (const [key, name] of [['all', 'Everything'], ...Object.entries(kinds)]) {
 }
 filters.hidden = false;
 
-// ---------- the opening run ----------
-// The first screen comes first. The light images follow, then the year runs through one time and stops at QSimCity.
-const home = at;
+// ---------- the slideshow ----------
+// The year moves on by one project every three seconds, and after December it starts again.
+// It waits while someone uses the first screen, and while nobody can see it. The button stops it for good.
+const PACE = 3000, play = $('#play'), hero = $('.hero');
+let playing = !still && !navigator.connection?.saveData, due = performance.now() + PACE, turning = false;
+const rest = (ms) => { due = Math.max(due, performance.now() + ms); };
+const paint = () => { play.classList.toggle('off', !playing); play.setAttribute('aria-label', playing ? 'Pause the slideshow' : 'Play the slideshow'); };
+play.addEventListener('click', () => { playing = !playing; due = performance.now() + 400; paint(); });
+for (const type of ['pointermove', 'pointerdown', 'keydown']) hero.addEventListener(type, (ev) => { if (!ev.target.closest('#play')) rest(5000); });
+paint();
+play.hidden = false;
+
+async function turn() {
+  if (!playing || turning) return;
+  const busy = document.hidden || !strip.hidden || hero.querySelector(':is(a, input, .step button):focus-visible');
+  if (busy) return rest(1000);
+  if (performance.now() < due) return;
+  turning = true;
+  due = performance.now() + PACE;
+  const from = at, next = (at + 1) % projects.length, big = new Image();
+  big.src = `img/${projects[next].id}.webp`;
+  // A sharp picture is worth a short wait. After that the light one goes first.
+  const ready = await Promise.race([big.decode().then(() => true, () => false), new Promise((r) => setTimeout(r, 1500, false))]);
+  if (playing && at === from) show(next, ready);
+  turning = false;
+}
+setInterval(turn, 100);
+
+// The light images load once the first screen is up, so dragging never waits.
 await screen.decode().catch(() => {});
-Promise.all(projects.map((p) => { const im = small.get(p.id); im.src = `img/${p.id}-s.webp`; return im.decode().catch(() => {}); })).then(async () => {
-  // On a slow connection the visitor is already reading, so the page stays still.
-  if (still || touched || scrollY > 200 || document.hidden || performance.now() > 3500) return;
-  for (let i = 0; i <= home && !touched; i++) {
-    show(i, false);
-    await new Promise((r) => setTimeout(r, i === home ? 0 : 95));
-  }
-});
+for (const p of projects) small.get(p.id).src = `img/${p.id}-s.webp`;
