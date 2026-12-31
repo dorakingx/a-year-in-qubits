@@ -25,8 +25,8 @@ const entryHtml = (e) => `<section class="entry" aria-label="${esc(e.title)}" id
   <p class="when"><time datetime="${e.date}">${long(e.date)}</time><span>${esc(data.topics[e.topic])}</span><span>${sourceName[e.evidence]}</span></p>
   <div>
     <h3>${esc(e.title)}</h3>
-    <p class="note">${esc(e.note)}</p>
-    <p class="src"><a href="${esc(e.source)}">${sourceName[e.evidence]} on ${new URL(e.source).host.replace('www.', '')}</a>${e.more_source ? `<a href="${esc(e.more_source)}">Standings on ${new URL(e.more_source).host.replace('www.', '')}</a>` : ''}<a class="permalink" href="#${e.id}">Link to this note</a></p>
+${e.number ? `    <p class="fix ${e.number.mark}"><span>${esc(e.number.shown)}</span> <b>${esc(e.number.pen)}</b></p>\n` : ''}    <p class="note">${esc(e.note)}</p>
+    <p class="src"><a href="${esc(e.source)}">${sourceName[e.evidence]} on ${new URL(e.source).host.replace('www.', '')}</a>${e.more_source ? `<a href="${esc(e.more_source)}">Standings on ${new URL(e.more_source).host.replace('www.', '')}</a>` : ''}${e.number?.source ? `<a href="${esc(e.number.source)}">Record of the correction</a>` : ''}</p>
   </div>
   <dl>
     <dt>What was measured</dt><dd>${esc(e.measured)}</dd>
@@ -60,8 +60,48 @@ const between = (html, name, body) => {
   return `${html.slice(0, html.indexOf(a) + a.length)}\n${body}\n${html.slice(html.indexOf(b))}`;
 };
 
+// One number in print with its red pen. The strokes taper like a real pen, so they are filled shapes.
+const STROKE = {
+  wrong: 'M0 15.5C22 10 48 11.5 72 6.5C84 4 93 2.2 100 0.6L99.4 4.4C92 6.6 84 8.6 73 10.8C48 15.6 24 14.6 1 18.4Z',
+  incomplete: 'M0 7C24 4.6 50 4.8 74 6.4C84 7 93 5 100 3.6L99.6 6.6C92 9 83 11 73 10.4C50 9 24 9.4 .8 10.4Z',
+};
+const markHtml = (n, tag = 'span') => `<${tag} class="mark ${n.mark}" style="--len:${n.shown.length};--pen:${n.pen.length}"><span class="num">${esc(n.shown)}<svg viewBox="0 0 100 19" preserveAspectRatio="none" aria-hidden="true"><path d="${STROKE[n.mark]}"/></svg></span><span class="vh">, corrected: </span><span class="pen">${esc(n.pen)}</span></${tag}>`;
+const work = JSON.parse(read('docs/data/projects.json'));
+const code = JSON.parse(read('docs/data/code-205.json'));
+const brief = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+const most = Math.max(...work.projects.map((p) => p.commits ?? 0));
+// Bar height grows with the square root of the commits, so small projects stay visible.
+const barHtml = (p, i, all) => `      <i class="bar${p.commits === null ? ' none' : ''}${p.featured ? ' pick' : ''}${p.id === 'qsimcity' ? ' on' : ''}" data-n="${p.commits === null ? 'no public count' : p.commits === 1 ? '1 code change' : `${p.commits} code changes`}" style="--h:${(p.commits === null ? 0.1 : 0.1 + 0.74 * Math.sqrt(p.commits / most)).toFixed(3)}">${i && all[i - 1].date.slice(0, 7) === p.date.slice(0, 7) ? '' : `<b${all.filter((x) => x.date.slice(0, 7) === p.date.slice(0, 7)).length < 3 ? ' class="tight"' : ''}>${month(p.date.slice(0, 7), 'short').slice(0, 3)}</b>`}</i>`;
+const rowHtml = (p) => `    <li data-id="${p.id}" data-kind="${p.kind}"${p.featured ? ' class="pick"' : ''}><a href="${esc(p.url)}"><img src="img/${p.id}-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>${esc(p.name)}</strong><span class="what">${esc(p.what)}</span>${p.award ? `<b class="won">${esc(p.award)}</b>` : ''}<span class="meta2"><time datetime="${p.date}">${brief(p.date)}</time><span>${esc(work.kinds[p.kind])}</span></span></span></a></li>`;
+// The index continues the timeline: one block per month, with that month's bars. A month without a new project says so.
+const keys = work.projects.map((p) => p.date.slice(0, 7));
+const span = Array.from({ length: 12 }, (_, i) => `2026-${String(i + 1).padStart(2, '0')}`).filter((k) => k >= keys[0] && k <= keys.at(-1));
+const monthHtml = (key) => {
+  const mine = work.projects.filter((p) => p.date.startsWith(key));
+  const name = month(key, 'long');
+  if (!mine.length) return `  <section class="month empty"><h3>${name}</h3><p>No new project.</p></section>`;
+  const bars = mine.map((p, i) => { const h = 3 + 33 * Math.sqrt((p.commits ?? 0) / most); return `M${i * 14} ${(36 - h).toFixed(1)}h10v${h.toFixed(1)}h-10z`; }).join('');
+  return `  <section class="month" aria-labelledby="m-${key}"><h3 id="m-${key}">${name}<svg viewBox="0 0 ${mine.length * 14 - 4} 36" aria-hidden="true"><path d="${bars}"/></svg></h3>
+  <ol class="list">
+${mine.map(rowHtml).join('\n')}
+  </ol></section>`;
+};
+const indexHtml = span.map(monthHtml).join('\n');
+const ring = (checks, cls) => `<path class="${cls}" d="${checks.map((c) => `M${c.map((q) => `${code.at[q][1]} ${code.at[q][0]}`).join('L')}${c.length > 2 ? 'Z' : ''}`).join('')}"/>`;
+const codeHtml = `      <svg viewBox="-.6 -.6 23.2 16.2" role="img" aria-label="The real layout of the code: 205 qubits as dots, joined by the checks that watch over them">${ring(code.x, 'x')}${ring(code.z, 'z')}<path class="q" d="${code.at.map(([x, y]) => `M${y} ${x}h0`).join('')}"/></svg>`;
+const wrongHtml = ['output-graphs', 'raw-qft-distance', 'q11-emergency'].map((id) => data.entries.find((e) => e.id === id)).map((e) => `      <li>${markHtml(e.number)}<p>${esc(e.number.claim)} ${esc(e.number.correction)}</p></li>`).join('\n');
+
 const out = new Map();
-let html = read('docs/index.html');
+let page = read('docs/index.html');
+page = between(page, 'bars', work.projects.map(barHtml).join('\n'));
+page = between(page, 'code', codeHtml);
+page = between(page, 'list', indexHtml);
+page = between(page, 'wrong', wrongHtml);
+for (const p of work.projects.filter((x) => x.featured)) {
+  page = between(page, `when-${p.id}`, `    <p class=\"when\"><time datetime=\"${p.date}\">${brief(p.date)}</time></p>`);
+}
+out.set('docs/index.html', page);
+let html = read('docs/notes.html');
 html = between(html, 'entries', data.entries.map(entryHtml).join('\n'));
 html = between(html, 'evidence', evidenceHtml);
 
@@ -117,7 +157,7 @@ INSERT INTO ENTRIES (${columns.join(', ')}) VALUES
 ${data.entries.map((e) => `  (${row(e).map(sql).join(', ')})`).join(',\n')};
 `);
 out.set('snowflake/entries.csv', [columns.join(','), ...data.entries.map((e) => row(e).map(csv).join(','))].join('\n') + '\n');
-out.set('docs/index.html', html);
+out.set('docs/notes.html', html);
 out.set('docs/data/analytics.json', JSON.stringify(stats, null, 2) + '\n');
 
 let stale = 0;

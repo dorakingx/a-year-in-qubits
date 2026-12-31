@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources and methods: A Year in Qubits</title>
+<meta name="description" content="Eight dated, sourced notes behind A Year in Qubits, the gate error model, and a way to check the data.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="js/notes.js"></script>
+</head>
+<body class="notes-page">
+<a class="skip" href="#notes">Skip to the notes</a>
+<header class="wrap bar"><a class="home" href="index.html">A Year in Qubits</a><span>Doraking, 2026</span></header>
+<main>
+<section class="wrap intro">
+  <h1>Sources and methods</h1>
+  <p>Eight public records from my 2026. Seven of them hold the numbers I corrected.</p>
+  <nav aria-label="Sections"><a href="#notes">Notes</a> <a href="#experiment">Experiment</a> <a href="#evidence">Gaps</a> <a href="#ask">Search</a> <a href="#capsule">Capsule</a></nav>
+</section>
+<section id="notes" class="wrap notes" aria-labelledby="notes-h" tabindex="-1">
+  <h2 id="notes-h">The notes</h2>
+  <div id="entries">
+<!-- entries:start -->
+<section class="entry" aria-label="Scoring a quantum Fourier transform" id="raw-qft-distance">
+  <p class="when"><time datetime="2026-02-01">1 February 2026</time><span>Algorithms</span><span>Commit</span></p>
+  <div>
+    <h3>Scoring a quantum Fourier transform</h3>
+    <p class="fix wrong"><span>Final</span> <b>9 more</b></p>
+    <p class="note">At iQuHACK I found a problem in the way I scored my circuit. I changed the evaluator to check the raw quantum Fourier transform before trying to optimize it.</p>
+    <p class="src"><a href="https://github.com/dorakingx/iquhack2026-superquantum/commit/12d2374ea505483d781dee0f1f83475235b8306b">Commit on github.com</a><a href="https://github.com/dorakingx/iquhack2026-superquantum/commits">Record of the correction</a></p>
+  </div>
+  <dl>
+    <dt>What was measured</dt><dd>How closely the circuit matched the target transformation with the gates allowed in the Superquantum challenge.</dd>
+    <dt>What it does not show</dt><dd>To measure an improvement in synthesis, I would have to score the old and new circuits with the same evaluator.</dd>
+  </dl>
+</section>
+<section class="entry" aria-label="82 quantum states that were really 60" id="output-graphs">
+  <p class="when"><time datetime="2026-07-16">16 July 2026</time><span>Algorithms</span><span>Pull request</span></p>
+  <div>
+    <h3>82 quantum states that were really 60</h3>
+    <p class="fix wrong"><span>82</span> <b>60</b></p>
+    <p class="note">My search over small circuits reported 82 unique two-qubit states. The correct count was 60. My code treated +0 and −0 as different numbers, so some states were counted twice. I fixed the count on 12 July. On 16 July I published the old graphs, clearly marked as invalid.</p>
+    <p class="src"><a href="https://github.com/dorakingx/llm-vqc/pull/1">Pull request on github.com</a></p>
+  </div>
+  <dl>
+    <dt>What was measured</dt><dd>The number of physically different states reached by the circuit search, before and after the fix.</dd>
+    <dt>What it does not show</dt><dd>The archived graphs still show the wrong counts. They are kept as a record of the error and should not be cited.</dd>
+  </dl>
+</section>
+<section class="entry" aria-label="A quantum program, drawn as a city" id="qsimcity">
+  <p class="when"><time datetime="2026-08-07">7 August 2026</time><span>Explaining</span><span>Pull request</span></p>
+  <div>
+    <h3>A quantum program, drawn as a city</h3>
+    <p class="note">For my WISER Education submission, I made each stage of a quantum program a district in QSimCity. You can follow a circuit through compilation, routing and a noisy run.</p>
+    <p class="src"><a href="https://github.com/dorakingx/QSimCity/pull/1">Pull request on github.com</a></p>
+  </div>
+  <dl>
+    <dt>What was measured</dt><dd>The steps between writing a circuit and reading its result, which a final histogram hides.</dd>
+    <dt>What it does not show</dt><dd>The city follows one trace. Performance depends on the compiler and the device you choose.</dd>
+  </dl>
+</section>
+<section class="entry" aria-label="Six out of six, then two out of six" id="six-and-two">
+  <p class="when"><time datetime="2026-09-21">21 September 2026</time><span>Algorithms</span><span>Report</span></p>
+  <div>
+    <h3>Six out of six, then two out of six</h3>
+    <p class="fix incomplete"><span>6/6</span> <b>then 2/6</b></p>
+    <p class="note">In LLM-VQC, my Google Summer of Code (GSoC) project, I studied how a language model proposes quantum circuits. Without seeing earlier scores, its proposals beat random search on average in 6 of 6 variations. Iterative score feedback improved the average in only 2 of 6.</p>
+    <p class="src"><a href="https://github.com/dorakingx/llm-vqc/blob/main/GSoC2026_FINAL_REPORT.md">Report on github.com</a></p>
+  </div>
+  <dl>
+    <dt>What was measured</dt><dd>Mean test fidelity of the discarded register in a quantum autoencoder, over 12 paired seeds per setting. At six qubits the mean fell from 0.9222 to 0.8728 with feedback.</dd>
+    <dt>What it does not show</dt><dd>Only 4 of the 6 differences against random search reached nominal p &lt; .05. The experiment compares search strategies for this task and makes no claim of quantum advantage.</dd>
+  </dl>
+</section>
+<section class="entry" aria-label="First 2D-local layouts for 13 board entries" id="qldpc-layouts">
+  <p class="when"><time datetime="2026-10-10">10 October 2026</time><span>Error correction</span><span>Pull request</span></p>
+  <div>
+    <h3>First 2D-local layouts for 13 board entries</h3>
+    <p class="fix incomplete"><span>13</span> <b>not my codes</b></p>
+    <p class="note">My merged pull request to the qLDPC Challenge adds the first 2D-local layouts for 13 board entries. All 13 are bilayer layouts for existing codes. It was opened on 10 October and merged on 11 October (UTC).</p>
+    <p class="src"><a href="https://github.com/unitaryfoundation/qldpc-challenge/pull/3067">Pull request on github.com</a></p>
+  </div>
+  <dl>
+    <dt>What was measured</dt><dd>Which existing codes could also compete in the two-layer layout category.</dd>
+    <dt>What it does not show</dt><dd>The original authors designed the codes. I contributed coordinates for placing their qubits and checks.</dd>
+  </dl>
+</section>
+<section class="entry" aria-label="22 of 23 challenges at QHack" id="qhack">
+  <p class="when"><time datetime="2026-10-22">22 October 2026</time><span>Algorithms</span><span>Article</span></p>
+  <div>
+    <h3>22 of 23 challenges at QHack</h3>
+    <p class="fix incomplete"><span>22/23</span> <b>1 left blank</b></p>
+    <p class="note">I solved 22 of 23 QHack coding challenges, using AI as a tutor while writing my solutions. The organizers later listed Doraking in the 91–100 band.</p>
+    <p class="src"><a href="https://dev.to/doraking/an-ai-tutor-not-an-ai-coder-22-of-23-challenges-at-qhack-2026-lbo">Article on dev.to</a><a href="https://www.pennylane.ai/blog/2026/12/qhack-2026-highlights">Standings on pennylane.ai</a></p>
+  </div>
+  <dl>
+    <dt>What was measured</dt><dd>The count of accepted solutions and the final standings after the organizers’ audit.</dd>
+    <dt>What it does not show</dt><dd>The published table groups ten teams together, so I can only give a range.</dd>
+  </dl>
+</section>
+<section class="entry" aria-label="Decoding alarms in Q11 Emergency" id="q11-emergency">
+  <p class="when"><time datetime="2026-11-09">9 November 2026</time><span>Explaining</span><span>Commit</span></p>
+  <div>
+    <h3>Decoding alarms in Q11 Emergency</h3>
+    <p class="fix wrong"><span>Verified</span> <b>never clicked</b></p>
+    <p class="note">Q11 Emergency teaches quantum error correction by decoding alarms. The player sees only the alarm checks, so several error patterns can look alike. Version 1.10 covers verification on IonQ, with one result card per Verify.</p>
+    <p class="src"><a href="https://github.com/dorakingx/q11-emergency/commit/70031925c1781541e75510b80e71dbe52665e448">Commit on github.com</a><a href="https://dev.to/doraking/q11-emergency-quantum-error-correction-as-a-fire-dispatch-game-qollab-x-ionq-hackathon-54p6">Record of the correction</a></p>
+  </div>
+  <dl>
+    <dt>What was measured</dt><dd>Players see the alarms and try to infer which qubits need a correction.</dd>
+    <dt>What it does not show</dt><dd>The verification panel illustrates a decoding decision. Comparing devices would take a separate benchmark.</dd>
+  </dl>
+</section>
+<section class="entry" aria-label="Same 99.9% fidelity, different future" id="same-fidelity">
+  <p class="when"><time datetime="2026-12-20">20 December 2026</time><span>Explaining</span><span>Article</span></p>
+  <div>
+    <h3>Same 99.9% fidelity, different future</h3>
+    <p class="fix incomplete"><span>99.9%</span> <b>one fails</b></p>
+    <p class="note">For The Quantum Information, I wrote about two errors that have the same 99.9% gate fidelity but accumulate very differently.</p>
+    <p class="src"><a href="https://thequantuminformation.com/p/gate-fidelity-99-9-coherent-error-40-repetitions">Article on thequantuminformation.com</a></p>
+  </div>
+  <dl>
+    <dt>What was measured</dt><dd>How the probability of a wrong readout changes as the gate repeats.</dd>
+    <dt>What it does not show</dt><dd>This synthetic experiment assumes a single qubit and two idealized error models.</dd>
+  </dl>
+</section>
+<!-- entries:end -->
+  </div>
+  <p class="fine">On the front page, bar height grows with the square root of the number of commits, so that small projects stay visible. Dates refer to the records shown here. I use UTC for commits and pull requests, and Japan time for my QHack entry.</p>
+</section>
+
+<section id="experiment" class="wrap experiment" aria-labelledby="exp-h">
+  <div class="exp-head">
+    <h2 id="exp-h">One fidelity, two errors</h2>
+    <p>Start one qubit in |0⟩ and apply a slightly faulty X gate again and again. In one model the fault is a rare random flip. In the other, every gate rotates a little too far. Both have the same average gate fidelity. How often is the final readout wrong?</p>
+  </div>
+  <div class="exp-controls">
+    <label for="gates">Gates applied: <output id="n-out" for="gates">40</output></label>
+    <input type="range" id="gates" min="0" max="120" value="40" step="1">
+    <div class="jumps" role="group" aria-label="Jump to a number of gates">
+      <button type="button" data-n="9">9</button><button type="button" data-n="40">40</button><button type="button" data-n="75">75</button><button type="button" data-n="81">81</button>
+    </div>
+    <label for="fidelity" class="sel">Fidelity of one gate
+      <select id="fidelity"><option value="0.99">99%</option><option value="0.999" selected>99.9%</option><option value="0.9999">99.99%</option></select>
+    </label>
+  </div>
+  <div class="exp-body">
+    <figure class="plot-fig">
+      <figcaption>Chance of a wrong readout, by number of gates</figcaption>
+      <div class="plot"><svg aria-hidden="true" focusable="false"></svg></div>
+    </figure>
+    <div class="readouts">
+      <p id="target" class="target"></p>
+      <div class="readout">
+        <svg id="dial-fixed" class="dial fixed" viewBox="-58 -58 116 116" aria-hidden="true"><circle r="50"/><path class="trail"/><line class="vec"/><circle class="tip" r="5"/></svg>
+        <p><span class="key fixed">Fixed overrotation</span><b id="v-fixed"></b><span>The arrow rotates by the same angle on each step.</span></p>
+      </div>
+      <div class="readout">
+        <svg id="dial-random" class="dial random" viewBox="-58 -58 116 116" aria-hidden="true"><circle r="50"/><path class="trail"/><line class="vec"/><circle class="tip" r="5"/></svg>
+        <p><span class="key random">Random flips</span><b id="v-random"></b><span>The arrow shrinks as the readout approaches a coin toss.</span></p>
+      </div>
+    </div>
+  </div>
+  <p class="crossing" id="crossing" role="status"></p>
+  <p class="prose">Try 81 gates at 99.9%. The fixed error has turned almost full circle and the readout looks nearly perfect. A test at that one length would tell you the gate is fine.</p>
+  <noscript><p>With F = 99.9% and 40 gates, random flips give a wrong readout about 5.66% of the time and the fixed overrotation about 99.95% of the time. They first reach 10% error at 75 and 9 gates.</p></noscript>
+  <details>
+    <summary>Formulas and assumptions</summary>
+    <div class="prose">
+      <p>Both models are matched to one average gate fidelity <i>F</i>. For one qubit, the matching flip probability is</p>
+      <math display="block"><mi>p</mi><mo>=</mo><mfrac><mrow><mn>3</mn><mo>(</mo><mn>1</mn><mo>−</mo><mi>F</mi><mo>)</mo></mrow><mn>2</mn></mfrac></math>
+      <p>At the chosen fidelity, <i>p</i> = <span id="p-out">0.0015</span>, and the overrotation is <span id="theta-out">4.44</span>° per gate. After <i>n</i> gates the chance of a wrong readout is</p>
+      <math display="block"><msub><mi>P</mi><mtext>random</mtext></msub><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>p</mi><mo>)</mo></mrow><mi>n</mi></msup></mrow><mn>2</mn></mfrac></math>
+      <math display="block"><msub><mi>P</mi><mtext>fixed</mtext></msub><mo>=</mo><msup><mi>sin</mi><mn>2</mn></msup><mo>(</mo><mi>n</mi><mo>⋅</mo><mi>arcsin</mi><msqrt><mi>p</mi></msqrt><mo>)</mo></math>
+      <ul>
+        <li>The readout is compared with the ideal X<sup><i>n</i></sup>, so the correct result is |0⟩ after an even number of gates and |1⟩ after an odd number.</li>
+        <li>The random model adds an independent extra X with probability <i>p</i> after each gate.</li>
+        <li>The fixed model turns about the X axis by the same extra angle θ every time, with sin²(θ/2) = <i>p</i>.</li>
+        <li>State preparation and readout are perfect. There is no decay, drift or crosstalk.</li>
+        <li>These are simulations. Real hardware can combine both kinds of error.</li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary>Values and gate-by-gate check</summary>
+    <p class="prose">The last column recomputes each row in your browser by applying the gates one at a time, without the formulas.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Values and check"><table>
+      <thead><tr><th scope="col">Gates</th><th scope="col">Correct result</th><th scope="col">Random flips, wrong</th><th scope="col">Fixed overrotation, wrong</th><th scope="col">Gate by gate</th></tr></thead>
+      <tbody id="samples"></tbody>
+    </table></div>
+  </details>
+</section>
+
+<section id="evidence" class="wrap evidence" aria-labelledby="ev-h">
+<!-- evidence:start -->
+  <h2 id="ev-h">What the record leaves out</h2>
+  <div class="ev-body">
+    <div class="scroll" tabindex="0" role="region" aria-label="Notes by month and topic"><table class="matrix">
+      <caption>Notes per month by main topic</caption>
+      <thead><tr><td></td><th scope="col" class="silent"><abbr title="January">J<span>an</span></abbr></th><th scope="col"><abbr title="February">F<span>eb</span></abbr></th><th scope="col" class="silent"><abbr title="March">M<span>ar</span></abbr></th><th scope="col" class="silent"><abbr title="April">A<span>pr</span></abbr></th><th scope="col" class="silent"><abbr title="May">M<span>ay</span></abbr></th><th scope="col" class="silent"><abbr title="June">J<span>un</span></abbr></th><th scope="col"><abbr title="July">J<span>ul</span></abbr></th><th scope="col"><abbr title="August">A<span>ug</span></abbr></th><th scope="col"><abbr title="September">S<span>ep</span></abbr></th><th scope="col"><abbr title="October">O<span>ct</span></abbr></th><th scope="col"><abbr title="November">N<span>ov</span></abbr></th><th scope="col"><abbr title="December">D<span>ec</span></abbr></th><th scope="col">All</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Algorithms</th><td class="silent"><span class="none">0</span></td><td><i style="--n:1">1</i></td><td class="silent"><span class="none">0</span></td><td class="silent"><span class="none">0</span></td><td class="silent"><span class="none">0</span></td><td class="silent"><span class="none">0</span></td><td><i style="--n:1">1</i></td><td><span class="none">0</span></td><td><i style="--n:1">1</i></td><td><i style="--n:1">1</i></td><td><span class="none">0</span></td><td><span class="none">0</span></td><td>4</td></tr>
+        <tr><th scope="row">Error correction</th><td class="silent"><span class="none">0</span></td><td><span class="none">0</span></td><td class="silent"><span class="none">0</span></td><td class="silent"><span class="none">0</span></td><td class="silent"><span class="none">0</span></td><td class="silent"><span class="none">0</span></td><td><span class="none">0</span></td><td><span class="none">0</span></td><td><span class="none">0</span></td><td><i style="--n:1">1</i></td><td><span class="none">0</span></td><td><span class="none">0</span></td><td>1</td></tr>
+        <tr><th scope="row">Explaining</th><td class="silent"><span class="none">0</span></td><td><span class="none">0</span></td><td class="silent"><span class="none">0</span></td><td class="silent"><span class="none">0</span></td><td class="silent"><span class="none">0</span></td><td class="silent"><span class="none">0</span></td><td><span class="none">0</span></td><td><i style="--n:1">1</i></td><td><span class="none">0</span></td><td><span class="none">0</span></td><td><i style="--n:1">1</i></td><td><i style="--n:1">1</i></td><td>3</td></tr>
+      </tbody>
+    </table></div>
+    <div class="gaps">
+      <p>Five months have no selected notes (January, March, April, May and June). The longest gap is <b>165 days</b>, from 1 February to 16 July. The gaps reflect which records I chose to include.</p>
+      <p><b>5 of 8</b> notes state a result as a number. The others describe a fix, a tool or a lesson, and you need to open the source to judge them.</p>
+      <p>The sources include 3 pull requests, 2 articles, 2 commits and 1 report.</p>
+      <p class="fine">Computed from <a href="data/entries.json">entries.json</a> by a local script. The <a href="https://github.com/dorakingx/a-year-in-qubits/tree/main/snowflake">Snowflake SQL</a> was checked locally using SQLGlot and DuckDB. Running it on Snowflake requires a separate account.</p>
+    </div>
+  </div>
+<!-- evidence:end -->
+</section>
+
+<section id="ask" class="wrap ask" aria-labelledby="ask-h">
+  <h2 id="ask-h">Ask the archive</h2>
+  <div class="ask-body" hidden>
+    <form id="ask-form">
+      <label for="q">Search the eight notes</label>
+      <div class="ask-row"><input id="q" name="q" type="search" maxlength="300" autocomplete="off" enterkeyhint="search"><button type="submit" id="search">Search</button><button type="button" id="gemini" hidden>Ask Gemini</button></div>
+    </form>
+    <div class="examples" role="group" aria-label="Example searches">
+      <button type="button">Which notes are about error correction?</button>
+      <button type="button">What did feedback add in GSoC?</button>
+      <button type="button">What happened in October?</button>
+    </div>
+    <p id="engine" class="fine">Search runs entirely in this browser. You can also <a href="https://github.com/dorakingx/a-year-in-qubits#readme">run the optional Gemini version locally</a>.</p>
+    <div id="answer" role="status"></div>
+  </div>
+  <noscript><p>Search needs JavaScript. All notes are listed at the top of this page.</p></noscript>
+</section>
+
+<section id="capsule" class="wrap capsule" aria-labelledby="cap-h">
+  <h2 id="cap-h">A time capsule you can check</h2>
+  <div class="cap-body">
+    <div>
+      <p>The notes are also stored as one <a href="capsule/capsule.json">canonical JSON file</a>. Its SHA-256 fingerprint is below. The same fingerprint sits in the memo of an <a href="capsule/memo.json">unsigned Solana transaction</a> that was built offline.</p>
+<!-- hash:start -->
+      <p class="hash"><code id="hash">b358dedbd8df6e022593467275d8a1221e1ca3b3cf1f6cc2f7bf6c1ee9030d6e</code></p>
+<!-- hash:end -->
+      <div class="controls-row" id="cap-controls" hidden>
+        <button type="button" id="verify">Check it in this browser</button>
+        <button type="button" id="tamper">Change one character and check again</button>
+      </div>
+      <div role="status"><ul id="checks"></ul></div>
+    </div>
+    <div>
+      <p>To check it yourself, download <a href="capsule/capsule.json" download>capsule.json</a> and <a href="capsule/capsule.sha256" download>capsule.sha256</a> into one folder and run:</p>
+      <pre tabindex="0" aria-label="Command"><code>sha256sum -c capsule.sha256</code></pre>
+      <p>A match confirms the file agrees with the fingerprint on this page. Check the original sources for dates and results. Anyone able to replace both files could also change the fingerprint.</p>
+      <p>The transaction was never signed, simulated or sent, and nothing is recorded on Solana. Its fee payer and blockhash are zeros, so it cannot be sent as it is.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <p><a href="index.html">Back to the 36 projects</a></p>
+  <p>A project by Doraking. I used Claude Code and ChatGPT to turn my public project records into this site, draft the notes and test the code.</p>
+  <p><a href="https://github.com/dorakingx/a-year-in-qubits">Code and data</a> <a href="data/entries.json">entries.json</a> <a href="https://thequantuminformation.com">The Quantum Information</a></p>
+</footer>
+</body>
+</html>

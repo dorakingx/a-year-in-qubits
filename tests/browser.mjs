@@ -6,13 +6,14 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 import { createApp } from '../server/server.mjs';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const axe = fs.readFileSync(require.resolve('axe-core'), 'utf8');
-const docs = new URL('../docs/', import.meta.url).pathname;
-const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
+const docs = fileURLToPath(new URL('../docs/', import.meta.url));
+const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.webp': 'image/webp' };
 
 // Same shape as GitHub Pages: a static site under a subpath, with no API.
 const SUB = '/quantum-field-notes-2026/';
@@ -44,18 +45,18 @@ async function check(name, options, run) {
   }
   await context.close();
 }
-const open = async (page, hash = '') => {
-  await page.goto(base + hash);
-  await page.waitForSelector('#circuit:not([hidden]) .gate');
+const open = async (page, where = '') => {
+  await page.goto(base + where);
+  await page.waitForSelector(where.startsWith('notes') ? '#checks, #capsule' : '.filters:not([hidden])');
   await page.evaluate(() => document.fonts.ready);
-  await page.waitForTimeout(1000); // opening sweep
+  await page.waitForTimeout(300);
 };
-const visible = (page) => page.$$eval('.entry', (n) => n.filter((x) => !x.hidden).map((x) => x.id));
+const at = (page) => page.textContent('#name');
 
-for (const [name, width, height] of [['320px phone', 320, 640], ['phone', 390, 844], ['tablet', 820, 1100], ['desktop', 1440, 900]]) {
-  for (const colorScheme of ['light', 'dark']) {
-    await check(`${name}, ${colorScheme}: no overflow, usable targets, no axe violations`, { viewport: { width, height }, colorScheme }, async (page) => {
-      await open(page);
+await Promise.all([['320px phone', 320, 640], ['phone', 390, 844], ['tablet', 820, 1100], ['desktop', 1440, 900]].map(async ([name, width, height]) => {
+  for (const [where, colorScheme] of [['', 'light'], ['', 'dark'], ['notes.html', 'light'], ['notes.html', 'dark']]) {
+    await check(`${name}, ${where || 'index.html'}, ${colorScheme}: no overflow, usable targets, no axe violations`, { viewport: { width, height }, colorScheme, reducedMotion: 'reduce' }, async (page) => {
+      await open(page, where);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'page scrolls sideways');
       const small = await page.$$eval('button:not([hidden]), input, select', (n) => n.filter((x) => x.offsetParent).map((x) => x.getBoundingClientRect()).filter((r) => r.width < 24 || r.height < 24).length);
       assert.equal(small, 0, 'targets under 24px');
@@ -66,59 +67,71 @@ for (const [name, width, height] of [['320px phone', 320, 640], ['phone', 390, 8
       if (process.env.SHOTS) {
         fs.mkdirSync(process.env.SHOTS, { recursive: true });
         await page.$$eval('details', (n) => n.forEach((d) => { d.open = false; }));
-        await page.screenshot({ path: path.join(process.env.SHOTS, `${name.replace(' ', '-')}-${colorScheme}.png`), fullPage: true });
+        await page.screenshot({ path: path.join(process.env.SHOTS, `${name.replace(' ', '-')}-${where ? 'notes' : 'index'}-${colorScheme}.png`), fullPage: true });
       }
     });
   }
-}
+}));
 
 const desktop = { viewport: { width: 1280, height: 900 } };
 
-await check('keyboard moves through the notes and updates the address', desktop, async (page) => {
+await check('the year scrubs by keyboard, mouse and touch position', { ...desktop, reducedMotion: 'reduce' }, async (page) => {
   await open(page);
-  assert.deepEqual(await visible(page), ['six-and-two']);
-  await page.focus('#gate-six-and-two');
-  await page.keyboard.press('ArrowRight');
-  assert.deepEqual(await visible(page), ['qldpc-layouts']);
-  assert.equal(await page.evaluate(() => document.activeElement.id), 'gate-qldpc-layouts');
-  assert.ok(page.url().endsWith('#qldpc-layouts'));
+  assert.equal(await at(page), 'QSimCity');
+  await page.focus('#scrub');
   await page.keyboard.press('End');
-  assert.deepEqual(await visible(page), ['same-fidelity']);
-  await page.keyboard.press('ArrowRight');
-  assert.deepEqual(await visible(page), ['raw-qft-distance']);
-  assert.equal(await page.$$eval('.gate[tabindex="0"]', (n) => n.length), 1);
+  assert.equal(await at(page), 'ClauseGuard');
+  assert.match(await page.getAttribute('#scrub', 'aria-valuetext'), /ClauseGuard, 4 December/);
+  await page.keyboard.press('ArrowLeft');
+  assert.equal(await at(page), 'CashRun');
+  const box = await page.locator('#yearbar').boundingBox();
+  await page.mouse.move(box.x + 4, box.y + 40);
+  assert.equal(await at(page), 'iQuHACK: Superquantum');
+  assert.match(await page.getAttribute('#stage', 'href'), /iquhack2026-superquantum/);
+  await page.mouse.click(box.x + box.width - 4, box.y + 40);
+  assert.equal(await at(page), 'ClauseGuard');
+  assert.deepEqual(await page.$$eval('.bars .bar', (n) => n.flatMap((x, i) => (x.classList.contains('on') ? [i] : []))), [35]);
+  await page.waitForFunction(() => document.querySelector('#screen').src.endsWith('img/clauseguard.webp'));
 });
 
-await check('permalinks open the right note, and broken fragments are harmless', desktop, async (page) => {
-  await open(page, '#q11-emergency');
-  assert.deepEqual(await visible(page), ['q11-emergency']);
-  assert.ok(await page.$eval('#q11-emergency', (n) => { const r = n.getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight; }));
-  await page.click('#story a[href="#metrics-in-common"]');
-  await page.waitForTimeout(100);
-  assert.deepEqual(await visible(page), ['metrics-in-common']);
-  await page.evaluate(() => { location.hash = '#%E0%A4%A'; });
-  await page.waitForTimeout(100);
-  assert.deepEqual(await visible(page), ['metrics-in-common']);
-  await page.goto('about:blank');
-  await open(page, '#%E0%A4%A');
-  assert.deepEqual(await visible(page), ['six-and-two']);
+await check('the opening run ends on QSimCity', desktop, async (page) => {
+  await page.goto(base);
+  await page.waitForFunction(() => document.querySelector('#name').textContent !== 'QSimCity', null, { timeout: 5000 });
+  await page.waitForFunction(() => document.querySelector('#name').textContent === 'QSimCity' && document.querySelector('#screen').src.endsWith('img/qsimcity.webp'), null, { timeout: 6000 });
 });
 
-await check('filters, list view and previous/next agree', desktop, async (page) => {
+await check('the pinned year lights the project in view and goes to any other', { ...desktop, reducedMotion: 'reduce' }, async (page) => {
+  await open(page, '');
+  assert.equal(await page.locator('#strip:visible').count(), 0, 'hidden on the first screen');
+  await page.evaluate(() => document.querySelector('#w-musiq').scrollIntoView());
+  await page.waitForSelector('#strip:visible');
+  assert.equal(await page.textContent('#strip b'), 'Musiq');
+  assert.equal(await page.locator('#strip .on').count(), 1);
+  const at = async (i) => { const r = await page.locator('.ticks i').nth(i).boundingBox(); await page.mouse.move(r.x + r.width / 2, r.y + 10); await page.mouse.down(); await page.mouse.up(); await page.mouse.move(5, 600); await page.waitForTimeout(150); };
+  await at(35);
+  const last = await page.locator('.list li').last().boundingBox();
+  assert.ok(last.y > 50 && last.y < 800, `last project in view, y ${last.y}`);
+  await at(28);
+  assert.equal(await page.textContent('#strip b'), 'Q11 Emergency');
+});
+await check('filters show only their own kind, with honest counts', { ...desktop, reducedMotion: 'reduce' }, async (page) => {
   await open(page);
-  await page.click('.filters button:has-text("Error correction")');
-  assert.equal(await page.$$eval('.gate', (n) => n.filter((x) => !x.hidden).length), 2);
-  assert.deepEqual(await visible(page), ['qldpc-layouts']);
-  await page.click('#next');
-  assert.deepEqual(await visible(page), ['q11-emergency']);
-  await page.click('#all');
-  assert.equal((await visible(page)).length, 2);
-  await page.click('.filters button:has-text("All topics")');
-  assert.equal((await visible(page)).length, 11);
+  for (const b of await page.$$('.filters button')) {
+    await b.click();
+    const [name, n] = (await b.textContent()).match(/^(.*) (\d+)$/).slice(1);
+    assert.equal(await page.locator('.list li:visible').count(), Number(n), name);
+    assert.equal(await page.locator('.filters [aria-pressed=true]').count(), 1);
+  }
+});
+
+await check('links to the first version still arrive', desktop, async (page) => {
+  await page.goto(`${base}#q11-emergency`);
+  await page.waitForURL('**/notes.html#q11-emergency');
+  await page.waitForFunction(() => { const r = document.querySelector('#q11-emergency').getBoundingClientRect(); return r.top >= -2 && r.top < innerHeight; }, null, { timeout: 5000 });
 });
 
 await check('experiment shows 5.66% and 99.95% at 40, and 9 and 75 as crossings', desktop, async (page) => {
-  await open(page);
+  await open(page, 'notes.html');
   assert.equal(await page.textContent('#v-random'), '5.66%');
   assert.equal(await page.textContent('#v-fixed'), '99.95%');
   assert.match(await page.textContent('#crossing'), /at 9 gates.*at 75\./);
@@ -132,18 +145,17 @@ await check('experiment shows 5.66% and 99.95% at 40, and 9 and 75 as crossings'
 });
 
 await check('local search links to notes and never calls a server from the archive', desktop, async (page) => {
-  await open(page);
-  await page.fill('#q', 'classical baseline');
+  await open(page, 'notes.html');
+  await page.fill('#q', 'overrotation fidelity');
   await page.keyboard.press('Enter');
   assert.match(await page.textContent('#answer h3'), /local search/);
-  await page.click('#answer a[href="#classical-baseline"]');
-  await page.waitForTimeout(100);
-  assert.deepEqual(await visible(page), ['classical-baseline']);
+  await page.click('#answer a[href="#same-fidelity"]');
+  assert.ok(page.url().endsWith('#same-fidelity'));
   assert.ok(await page.$eval('#gemini', (n) => n.hidden));
 });
 
 await check('capsule passes, then fails after one changed character', desktop, async (page) => {
-  await open(page);
+  await open(page, 'notes.html');
   await page.click('#verify');
   await page.waitForSelector('#checks li');
   assert.equal(await page.$$eval('#checks .ok', (n) => n.length), 4);
@@ -152,20 +164,18 @@ await check('capsule passes, then fails after one changed character', desktop, a
   assert.equal(await page.$$eval('#checks .bad', (n) => n.length), 3);
 });
 
-await check('all notes are readable without JavaScript', { ...desktop, javaScriptEnabled: false }, async (page) => {
+await check('everything is readable without JavaScript', { ...desktop, javaScriptEnabled: false }, async (page) => {
   await page.goto(base);
-  assert.equal(await page.locator('.entry:visible').count(), 11);
-  assert.equal(await page.locator('#circuit:visible, .controls:visible').count(), 0);
+  assert.equal(await page.locator('.list li:visible').count(), 36);
+  assert.equal(await page.locator('.filters:visible, #scrub:visible').count(), 0);
+  await page.goto(`${base}notes.html`);
+  assert.equal(await page.locator('.entry:visible').count(), 8);
 });
 
-await check('reduced motion jumps straight to the note', { ...desktop, reducedMotion: 'reduce' }, async (page) => {
-  await page.goto(base);
-  await page.waitForSelector('#circuit:not([hidden]) .gate');
-  const x = () => page.$eval('.needle', (n) => n.getAttribute('x1'));
-  await page.waitForTimeout(60);
-  const before = await x();
-  await page.waitForTimeout(400);
-  assert.equal(await x(), before);
+await check('reduced motion keeps the page still', { ...desktop, reducedMotion: 'reduce' }, async (page) => {
+  await open(page);
+  await page.waitForTimeout(1200);
+  assert.equal(await at(page), 'QSimCity');
 });
 
 // Gemini path with a stubbed reply. No request leaves this machine.
@@ -173,7 +183,7 @@ const stub = async () => new Response(JSON.stringify({ candidates: [{ finishReas
 const local = createApp({ key: 'stub', model: 'stub-model', fetch: stub });
 const port = await listen(local);
 await check('Gemini button appears only with a local key and labels its answer', desktop, async (page) => {
-  await page.goto(`http://127.0.0.1:${port}/`);
+  await page.goto(`http://127.0.0.1:${port}/notes.html`);
   await page.waitForSelector('#gemini:not([hidden])');
   await page.fill('#q', 'Did feedback help?');
   await page.click('#gemini');

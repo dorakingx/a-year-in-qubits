@@ -1,12 +1,12 @@
 # A Year in Qubits
 
-[Open the interactive archive](https://quantum-field-notes-2026.doraking.chatgpt.site/) · [Try the experiment](https://quantum-field-notes-2026.doraking.chatgpt.site/#experiment) · [Read the data](docs/data/entries.json)
+[Open the site](https://a-year-in-qubits.vercel.app/) · [Sources and methods](https://a-year-in-qubits.vercel.app/notes.html) · [Project data](docs/data/projects.json)
 
-[![A calendar drawn as a circuit with four tracks](docs/og.png)](https://quantum-field-notes-2026.doraking.chatgpt.site/)
+[![36 things I built in 2026, above a wall of project screens](docs/og.png)](https://a-year-in-qubits.vercel.app/)
 
-An interactive archive of eleven public records from Doraking's 2026 in quantum software and research. Each note links to its source and says what was measured and what the result does not show.
+The 36 things Doraking built in 2026: quantum software, AI tools and onchain experiments. Drag through the year and the real screens go by. A second page keeps eight sourced notes, a small experiment about gate errors, and what each result does not show.
 
-The site is plain HTML, CSS and JavaScript in `docs/`. It has no build step, loads nothing from other hosts and uses relative URLs, so it can run on GitHub Pages under a subpath.
+The site is plain HTML, CSS and JavaScript in `docs/`. It has no build step, loads nothing from other hosts and uses relative URLs, so it can run on any static host.
 
 ## Run it
 
@@ -20,8 +20,10 @@ Then open http://127.0.0.1:8026/. This needs Node 20.6 or later and no packages.
 
 | Part | Where |
 | --- | --- |
-| Notes (the only file to edit by hand) | `docs/data/entries.json` |
-| Circuit timeline | `docs/js/circuit.js` |
+| The 36 projects (edit by hand) | `docs/data/projects.json` |
+| The sourced notes (edit by hand) | `docs/data/entries.json` |
+| Year timeline and project list | `docs/js/year.js` |
+| Project screens | `docs/img/` |
 | Repeated-gate experiment and its formulas | `docs/js/experiment.js`, `docs/js/physics.js` |
 | Time capsule and Solana memo | `docs/capsule/`, `docs/js/canonical.js`, `docs/js/solana-memo.js` |
 | Local search | `docs/js/search.js` |
@@ -29,7 +31,7 @@ Then open http://127.0.0.1:8026/. This needs Node 20.6 or later and no packages.
 | Optional Snowflake SQL and CSV | `snowflake/` |
 | Reproducible chart | `tools/plot.mjs`, `docs/experiment.png` |
 
-After editing the notes, run the following command to refresh the derived files.
+After editing either data file, run the following command to refresh the derived files.
 
 ```bash
 npm run build:data
@@ -96,10 +98,12 @@ python tools/check_sql.py
 
 ## Dates and claims
 
-Dates refer to the linked evidence. GitHub commits and pull requests use UTC. The QHack date is a day during the event (JST). The archive is a selection, so an empty month means no selected record.
+A project's date is its first public commit in 2026, or the public record linked for the two projects without a repository of their own. Bar heights grow with the square root of the public commits dated 2026 on the default branch, counted on 31 December 2026. They include commits by co-authors and tools. Outlined bars have no count.
+
+Screens were captured on 31 December 2026 or come from each project's own page. Projects without a screen get a tile drawn from their public data. Dates in the notes refer to the linked evidence. GitHub records use UTC and the QHack date is a day during the event (JST).
 
 ## Credits
 
-A project by Doraking. Claude Code and ChatGPT assisted with implementation, writing and checks against the linked sources. Old Standard TT and Alegreya Sans are used under the SIL Open Font License. Their license texts are in `docs/fonts/`.
+A project by Doraking. Claude Code and ChatGPT assisted with implementation, writing and checks against the linked sources. Archivo and Reenie Beanie are used under the SIL Open Font License. Their license texts are in `docs/fonts/`.
 
 This repository provides public source for the DEV New Year Challenge. No additional license is granted for the original project code. Third-party packages and fonts keep their respective licenses.

@@ -2,7 +2,7 @@
   "name": "quantum-field-notes-2026",
   "version": "1.0.0",
   "private": true,
-  "description": "A Year in Qubits: an interactive archive of 2026 field notes",
+  "description": "A Year in Qubits: 36 things Doraking built in 2026",
   "type": "module",
   "engines": {
     "node": ">=20.6"

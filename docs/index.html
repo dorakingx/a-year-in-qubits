@@ -3,355 +3,266 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A Year in Qubits: field notes from 2026 by Doraking</title>
-<meta name="description" content="Eleven dated, sourced notes on quantum software and research in 2026, with a small experiment on two errors that share one fidelity.">
-<meta name="theme-color" content="#123f6d">
-<meta property="og:title" content="A Year in Qubits">
-<meta property="og:description" content="Eleven dated, sourced notes on quantum software and research in 2026.">
+<title>A Year in Qubits: 36 things Doraking built in 2026</title>
+<meta name="description" content="Drag through 2026 and see the 36 things I built: quantum software, AI tools and blockchain experiments.">
+<meta name="theme-color" content="#e6e8eb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="36 things I built in 2026">
+<meta property="og:description" content="Drag through the year: quantum software, AI tools and blockchain experiments by Doraking.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://quantum-field-notes-2026.doraking.chatgpt.site/og.png">
-<meta property="og:image:alt" content="A quantum circuit drawn as a calendar of 2026, with one gate for each note.">
+<meta property="og:url" content="https://a-year-in-qubits.vercel.app/">
+<meta property="og:image" content="https://a-year-in-qubits.vercel.app/og.png">
+<meta property="og:image:alt" content="36 things I built in 2026, above a wall of project screens.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/old-standard-tt-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
-<script type="module" src="js/app.js"></script>
-<meta property="og:url" content="https://quantum-field-notes-2026.doraking.chatgpt.site/">
+<script>document.documentElement.className = 'js';</script>
+<script type="module" src="js/year.js"></script>
 </head>
 <body>
-<a class="skip" href="#notes">Skip to the notes</a>
-
-<header class="plate">
-  <svg class="wash" aria-hidden="true" preserveAspectRatio="none">
-    <filter id="brush" x="-5%" y="-5%" width="110%" height="110%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.004 0.09" numOctaves="3" seed="11"/>
-      <feDisplacementMap in="SourceGraphic" scale="46" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-    <rect class="coat" width="100%" height="100%" filter="url(#brush)"/>
-  </svg>
-  <div class="wrap">
-    <nav aria-label="Sections">
-      <a href="#story">Story</a>
-      <a href="#experiment">Experiment</a>
-      <a href="#evidence">Evidence</a>
-      <a href="#ask">Ask</a>
-      <a href="#capsule">Capsule</a>
-    </nav>
-    <div class="masthead">
-      <h1>A Year in Qubits</h1>
-      <p>I’m Doraking. These eleven notes trace a question that kept turning up in my quantum research in 2026. What can I actually learn from one number?</p>
-      <div class="filters" role="group" aria-label="Filter notes by topic" hidden></div>
-    </div>
-    <div class="circuit" id="circuit" hidden>
-      <svg aria-hidden="true" focusable="false"></svg>
-      <div role="tablist" aria-label="Notes of 2026 in date order"></div>
-    </div>
-    <p class="hint" hidden>Each gate is one note, marked with its day of the month. Choose one, or use the arrow keys, and the meter moves there. The waves illustrate the part of the year ahead.</p>
-  </div>
+<a class="skip" href="#index">Skip to all 36 projects</a>
+<header class="bar wrap">
+  <a class="home" href="#top">A Year in Qubits <span>by Doraking</span></a>
+  <nav aria-label="Main"><a href="#selected">Featured</a><a href="#index">All 36</a><a href="#wrong">Mistakes</a></nav>
 </header>
-
-<main>
-<section id="notes" class="wrap notes" aria-labelledby="notes-h" tabindex="-1">
-  <div class="notes-bar">
-    <h2 id="notes-h">The notes</h2>
-    <p id="status" role="status"></p>
-    <div class="controls" hidden>
-      <button type="button" id="prev">Previous</button>
-      <button type="button" id="next">Next</button>
-      <button type="button" id="all" aria-pressed="false">Show all as a list</button>
+<div class="strip" id="strip" hidden><div class="wrap"><b aria-hidden="true"></b><div class="ticks" aria-hidden="true"></div><nav aria-label="Sections"><a href="#selected">Featured</a><a href="#index">All 36</a><a href="#wrong">Mistakes</a></nav></div></div>
+<main id="top">
+<section class="hero wrap" aria-labelledby="h">
+  <h1 id="h">36 things I&nbsp;built in&nbsp;2026.</h1>
+  <p class="kinds">Quantum, AI and blockchain experiments.</p>
+  <a class="stage" id="stage" href="https://qsimcity.vercel.app"><img id="screen" src="img/qsimcity.webp" width="1600" height="1000" alt="QSimCity, a 3D city seen from street level" fetchpriority="high"><b class="tag" id="award">Finalist<span>, WISER Education Challenge</span></b></a>
+  <p class="hint"><b>Drag the bars.</b> <span>Each one is a project. Taller means more code changes.</span> <span class="legend"><i class="k1"></i>Featured</span></p>
+  <div class="year" id="yearbar" style="--at:19">
+    <div class="bars" aria-hidden="true">
+<!-- bars:start -->
+      <i class="bar" data-n="30 code changes" style="--h:0.361"><b>Feb</b></i>
+      <i class="bar" data-n="4 code changes" style="--h:0.195"></i>
+      <i class="bar pick" data-n="47 code changes" style="--h:0.427"></i>
+      <i class="bar" data-n="11 code changes" style="--h:0.258"><b class="tight">Apr</b></i>
+      <i class="bar" data-n="11 code changes" style="--h:0.258"></i>
+      <i class="bar" data-n="15 code changes" style="--h:0.285"><b>May</b></i>
+      <i class="bar pick" data-n="14 code changes" style="--h:0.278"></i>
+      <i class="bar" data-n="19 code changes" style="--h:0.308"></i>
+      <i class="bar" data-n="8 code changes" style="--h:0.235"></i>
+      <i class="bar" data-n="10 code changes" style="--h:0.251"></i>
+      <i class="bar pick" data-n="62 code changes" style="--h:0.475"></i>
+      <i class="bar" data-n="4 code changes" style="--h:0.195"><b>Jun</b></i>
+      <i class="bar" data-n="10 code changes" style="--h:0.251"></i>
+      <i class="bar" data-n="10 code changes" style="--h:0.251"></i>
+      <i class="bar" data-n="13 code changes" style="--h:0.272"></i>
+      <i class="bar" data-n="63 code changes" style="--h:0.478"></i>
+      <i class="bar" data-n="9 code changes" style="--h:0.243"><b>Jul</b></i>
+      <i class="bar" data-n="3 code changes" style="--h:0.183"></i>
+      <i class="bar" data-n="27 code changes" style="--h:0.348"></i>
+      <i class="bar pick on" data-n="119 code changes" style="--h:0.620"></i>
+      <i class="bar" data-n="8 code changes" style="--h:0.235"><b>Aug</b></i>
+      <i class="bar" data-n="74 code changes" style="--h:0.510"></i>
+      <i class="bar" data-n="35 code changes" style="--h:0.382"></i>
+      <i class="bar" data-n="5 code changes" style="--h:0.207"></i>
+      <i class="bar" data-n="10 code changes" style="--h:0.251"><b>Sep</b></i>
+      <i class="bar none" data-n="no public count" style="--h:0.100"></i>
+      <i class="bar" data-n="241 code changes" style="--h:0.840"></i>
+      <i class="bar" data-n="30 code changes" style="--h:0.361"><b class="tight">Oct</b></i>
+      <i class="bar pick" data-n="110 code changes" style="--h:0.600"></i>
+      <i class="bar none" data-n="no public count" style="--h:0.100"><b>Nov</b></i>
+      <i class="bar" data-n="15 code changes" style="--h:0.285"></i>
+      <i class="bar" data-n="13 code changes" style="--h:0.272"></i>
+      <i class="bar" data-n="8 code changes" style="--h:0.235"></i>
+      <i class="bar" data-n="22 code changes" style="--h:0.324"><b>Dec</b></i>
+      <i class="bar" data-n="40 code changes" style="--h:0.401"></i>
+      <i class="bar" data-n="210 code changes" style="--h:0.791"></i>
+<!-- bars:end -->
     </div>
+    <i class="knob" aria-hidden="true"></i>
+    <input type="range" id="scrub" min="0" max="35" value="19" step="1" aria-label="Project, in date order" hidden>
   </div>
-  <div id="entries">
-<!-- entries:start -->
-<section class="entry" aria-label="Scoring a quantum Fourier transform" id="raw-qft-distance">
-  <p class="when"><time datetime="2026-02-01">1 February 2026</time><span>Algorithms</span><span>Commit</span></p>
-  <div>
-    <h3>Scoring a quantum Fourier transform</h3>
-    <p class="note">At iQuHACK I found a problem in the way I scored my circuit. I changed the evaluator to check the raw quantum Fourier transform before trying to optimize it.</p>
-    <p class="src"><a href="https://github.com/dorakingx/iquhack2026-superquantum/commit/12d2374ea505483d781dee0f1f83475235b8306b">Commit on github.com</a><a class="permalink" href="#raw-qft-distance">Link to this note</a></p>
+  <div class="now" id="now">
+    <h2 id="name">QSimCity</h2>
+    <p id="what">A 3D city that shows what really happens to a quantum program between writing it and getting a result.</p>
+    <p class="meta"><time id="date">30 July</time><a id="open" href="https://qsimcity.vercel.app">Open it</a><span class="step" hidden><button type="button" id="prev" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="next" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></span></p>
   </div>
-  <dl>
-    <dt>What was measured</dt><dd>How closely the circuit matched the target transformation with the gates allowed in the Superquantum challenge.</dd>
-    <dt>What it does not show</dt><dd>To measure an improvement in synthesis, I would have to score the old and new circuits with the same evaluator.</dd>
-  </dl>
-</section>
-<section class="entry" aria-label="Same metric name, nothing to compare" id="metrics-in-common">
-  <p class="when"><time datetime="2026-06-23">23 June 2026</time><span>Software</span><span>Pull request</span></p>
-  <div>
-    <h3>Same metric name, nothing to compare</h3>
-    <p class="note">The KetQat SDK began rejecting comparisons whose metric coordinates do not overlap, even when the metric names match.</p>
-    <p class="src"><a href="https://github.com/ketqat/ketqat-sdk/pull/10">Pull request on github.com</a><a class="permalink" href="#metrics-in-common">Link to this note</a></p>
-  </div>
-  <dl>
-    <dt>What was measured</dt><dd>For two error correction runs, I checked whether their code distances and physical error rates overlapped at any point.</dd>
-    <dt>What it does not show</dt><dd>Even at a common point, the noise models and experiment settings matter.</dd>
-  </dl>
-</section>
-<section class="entry" aria-label="The graphs Git was hiding" id="output-graphs">
-  <p class="when"><time datetime="2026-07-16">16 July 2026</time><span>Algorithms</span><span>Pull request</span></p>
-  <div>
-    <h3>The graphs Git was hiding</h3>
-    <p class="note">The graphs were on disk, but a .gitignore rule hid them from readers of LLM-VQC. I narrowed the rule so the old figures and their circuit would travel with the code.</p>
-    <p class="src"><a href="https://github.com/dorakingx/llm-vqc/pull/1">Pull request on github.com</a><a class="permalink" href="#output-graphs">Link to this note</a></p>
-  </div>
-  <dl>
-    <dt>What was measured</dt><dd>I checked what someone else could see in a fresh checkout.</dd>
-    <dt>What it does not show</dt><dd>A reader still needs the experiment settings to reproduce those curves.</dd>
-  </dl>
-</section>
-<section class="entry" aria-label="A quantum program, drawn as a city" id="qsimcity">
-  <p class="when"><time datetime="2026-08-07">7 August 2026</time><span>Explaining</span><span>Pull request</span></p>
-  <div>
-    <h3>A quantum program, drawn as a city</h3>
-    <p class="note">For my WISER Education submission, I made each stage of a quantum program a district in QSimCity. You can follow a circuit through compilation, routing and a noisy run.</p>
-    <p class="src"><a href="https://github.com/dorakingx/QSimCity/pull/1">Pull request on github.com</a><a class="permalink" href="#qsimcity">Link to this note</a></p>
-  </div>
-  <dl>
-    <dt>What was measured</dt><dd>The steps between writing a circuit and reading its result, which a final histogram hides.</dd>
-    <dt>What it does not show</dt><dd>The city follows one trace. Performance depends on the compiler and the device you choose.</dd>
-  </dl>
-</section>
-<section class="entry" aria-label="A classical baseline in 14.38 ms" id="classical-baseline">
-  <p class="when"><time datetime="2026-08-13">13 August 2026</time><span>Software</span><span>Commit</span></p>
-  <div>
-    <h3>A classical baseline in 14.38 ms</h3>
-    <p class="note">KetQat Benchmarks timed the classical side. Simulating a 12-qubit H/CX/T circuit exactly in pure Python, on one Apple M2 Pro core, took 14.38 ms at best across five runs.</p>
-    <p class="src"><a href="https://github.com/ketqat/ketqat-benchmarks/commit/533d61f1da635fe2d3f4517fc819574dd7b5ca7a">Commit on github.com</a><a class="permalink" href="#classical-baseline">Link to this note</a></p>
-  </div>
-  <dl>
-    <dt>What was measured</dt><dd>The shortest wall-clock time across five runs of a statevector simulation.</dd>
-    <dt>What it does not show</dt><dd>The timing applies to this circuit, machine and Python implementation. Changing any one of them could change the result.</dd>
-  </dl>
-</section>
-<section class="entry" aria-label="Six out of six, then two out of six" id="six-and-two">
-  <p class="when"><time datetime="2026-09-21">21 September 2026</time><span>Algorithms</span><span>Report</span></p>
-  <div>
-    <h3>Six out of six, then two out of six</h3>
-    <p class="note">In LLM-VQC, my Google Summer of Code (GSoC) project, I studied how a language model proposes quantum circuits. Without seeing earlier scores, its proposals beat random search on average in 6 of 6 variations. Iterative score feedback improved the average in only 2 of 6.</p>
-    <p class="src"><a href="https://github.com/dorakingx/llm-vqc/blob/main/GSoC2026_FINAL_REPORT.md">Report on github.com</a><a class="permalink" href="#six-and-two">Link to this note</a></p>
-  </div>
-  <dl>
-    <dt>What was measured</dt><dd>Mean test fidelity of the discarded register in a quantum autoencoder, over 12 paired seeds per setting. At six qubits the mean fell from 0.9222 to 0.8728 with feedback.</dd>
-    <dt>What it does not show</dt><dd>Only 4 of the 6 differences against random search reached nominal p &lt; .05. The experiment compares search strategies for this task and makes no claim of quantum advantage.</dd>
-  </dl>
-</section>
-<section class="entry" aria-label="First 2D-local layouts for 13 board entries" id="qldpc-layouts">
-  <p class="when"><time datetime="2026-10-10">10 October 2026</time><span>Error correction</span><span>Pull request</span></p>
-  <div>
-    <h3>First 2D-local layouts for 13 board entries</h3>
-    <p class="note">My merged pull request to the qLDPC Challenge adds the first 2D-local layouts for 13 board entries. All 13 are bilayer layouts for existing codes. It was opened on 10 October and merged on 11 October (UTC).</p>
-    <p class="src"><a href="https://github.com/unitaryfoundation/qldpc-challenge/pull/3067">Pull request on github.com</a><a class="permalink" href="#qldpc-layouts">Link to this note</a></p>
-  </div>
-  <dl>
-    <dt>What was measured</dt><dd>Which existing codes could also compete in the two-layer layout category.</dd>
-    <dt>What it does not show</dt><dd>The original authors designed the codes. I contributed coordinates for placing their qubits and checks.</dd>
-  </dl>
-</section>
-<section class="entry" aria-label="22 of 23 challenges at QHack" id="qhack">
-  <p class="when"><time datetime="2026-10-22">22 October 2026</time><span>Algorithms</span><span>Article</span></p>
-  <div>
-    <h3>22 of 23 challenges at QHack</h3>
-    <p class="note">I solved 22 of 23 QHack coding challenges, using AI as a tutor while writing my solutions. The organizers later listed Doraking in the 91–100 band.</p>
-    <p class="src"><a href="https://dev.to/doraking/an-ai-tutor-not-an-ai-coder-22-of-23-challenges-at-qhack-2026-lbo">Article on dev.to</a><a href="https://www.pennylane.ai/blog/2026/12/qhack-2026-highlights">Standings on pennylane.ai</a><a class="permalink" href="#qhack">Link to this note</a></p>
-  </div>
-  <dl>
-    <dt>What was measured</dt><dd>The count of accepted solutions and the final standings after the organizers’ audit.</dd>
-    <dt>What it does not show</dt><dd>The published table groups ten teams together, so I can only give a range.</dd>
-  </dl>
-</section>
-<section class="entry" aria-label="Decoding alarms in Q11 Emergency" id="q11-emergency">
-  <p class="when"><time datetime="2026-11-09">9 November 2026</time><span>Explaining</span><span>Commit</span></p>
-  <div>
-    <h3>Decoding alarms in Q11 Emergency</h3>
-    <p class="note">Q11 Emergency teaches quantum error correction by decoding alarms. The player sees only the alarm checks, so several error patterns can look alike. Version 1.10 covers verification on IonQ, with one result card per Verify.</p>
-    <p class="src"><a href="https://github.com/dorakingx/q11-emergency/commit/70031925c1781541e75510b80e71dbe52665e448">Commit on github.com</a><a class="permalink" href="#q11-emergency">Link to this note</a></p>
-  </div>
-  <dl>
-    <dt>What was measured</dt><dd>Players see the alarms and try to infer which qubits need a correction.</dd>
-    <dt>What it does not show</dt><dd>The verification panel illustrates a decoding decision. Comparing devices would take a separate benchmark.</dd>
-  </dl>
-</section>
-<section class="entry" aria-label="16 catalog products, free and open source" id="open-catalog">
-  <p class="when"><time datetime="2026-11-27">27 November 2026</time><span>Software</span><span>Commit</span></p>
-  <div>
-    <h3>16 catalog products, free and open source</h3>
-    <p class="note">KetQat SDK v0.4.0 made 16 catalog products free and open source.</p>
-    <p class="src"><a href="https://github.com/ketqat/ketqat-sdk/commit/e33088f02ba8bee3751030632ef4904dee4e60f7">Commit on github.com</a><a class="permalink" href="#open-catalog">Link to this note</a></p>
-  </div>
-  <dl>
-    <dt>What was measured</dt><dd>I counted the catalog entries that people could download, run and inspect for free.</dd>
-    <dt>What it does not show</dt><dd>The release tells me what is available. I still need feedback from people trying to reproduce the examples.</dd>
-  </dl>
-</section>
-<section class="entry" aria-label="Same 99.9% fidelity, different future" id="same-fidelity">
-  <p class="when"><time datetime="2026-12-20">20 December 2026</time><span>Explaining</span><span>Article</span></p>
-  <div>
-    <h3>Same 99.9% fidelity, different future</h3>
-    <p class="note">For The Quantum Information, I wrote about two errors that have the same 99.9% gate fidelity but accumulate very differently.</p>
-    <p class="src"><a href="https://thequantuminformation.com/p/gate-fidelity-99-9-coherent-error-40-repetitions">Article on thequantuminformation.com</a><a class="permalink" href="#same-fidelity">Link to this note</a></p>
-  </div>
-  <dl>
-    <dt>What was measured</dt><dd>How the probability of a wrong readout changes as the gate repeats.</dd>
-    <dt>What it does not show</dt><dd>This synthetic experiment assumes a single qubit and two idealized error models.</dd>
-  </dl>
-</section>
-<!-- entries:end -->
-  </div>
-  <p class="fine">Dates refer to the records shown here. I use UTC for commits and pull requests, and Japan time for my QHack entry.</p>
 </section>
 
-<section id="story" class="wrap story" aria-labelledby="story-h">
-  <h2 id="story-h">The same six settings gave me different answers</h2>
-  <div class="prose">
-    <p>My first note is a bug fix. At iQuHACK I was trying to build a quantum Fourier transform with a limited set of gates. Before I could improve the circuit, I had to <a href="#raw-qft-distance">fix the way I measured its distance from the target</a>.</p>
-    <p>In June the same concern became a rule in software. Two results can carry a metric with the same name and still have no measured point in common. The KetQat SDK <a href="#metrics-in-common">now rejects that comparison</a>. In August, I <a href="#classical-baseline">timed a classical baseline</a> for KetQat. Plain Python on a single CPU core simulated a 12-qubit circuit in 14.38 ms on its fastest run.</p>
-    <p>In September I had two different ways to read a single table. For my GSoC project I tested LLM circuit proposals in <a href="#six-and-two">six quantum autoencoder settings</a>. I could give the language model the scores of its earlier circuits, or I could keep those scores to myself. How much did that choice matter?</p>
+<section class="selected wrap" id="selected" aria-labelledby="sel-h">
+  <div class="lead">
+    <h2 id="sel-h">I’m Doraking. If you only open five, open these. They all run in your browser.</h2>
   </div>
-  <figure class="pips" aria-labelledby="pips-c">
+
+  <article class="work full" id="w-q11">
+    <a class="pic" href="https://q11-emergency.vercel.app"><img src="img/q11-town.webp" width="2000" height="908" loading="lazy" alt="A street in Q11 Emergency: two alarms ring, a crew sprays the burning building between them, and the houses beside it stay hidden behind question marks"></a>
+    <div class="head"><h3>Q11 Emergency</h3><p class="award"><a href="https://qollab.xyz/explore/hackathon-2026/iiit-dharwad">1st of 23</a> at the IIIT Dharwad node of the Qollab × IonQ Global Quantum Hackathon</p></div>
+    <div class="say"><p>You can’t see the fires, only the alarms. Send the right crews and you are thinking like quantum error correction.</p>
+<!-- when-q11:start -->
+    <p class="when"><time datetime="2026-10-10">10 October</time></p>
+<!-- when-q11:end -->
+    <p class="links"><a href="https://q11-emergency.vercel.app">Play it</a><a href="https://github.com/dorakingx/q11-emergency">Code</a></p></div>
+  </article>
+
+  <article class="work full" id="w-qsimcity">
+    <a class="pic" href="https://qsimcity.vercel.app"><img src="img/qsimcity-town.webp" width="2000" height="909" loading="lazy" alt="QSimCity from a rooftop: signs name three stages of a quantum program, Translation Refinery, Routing Transit and Optimization Works"></a>
+    <div class="head"><h3>QSimCity</h3><p class="award"><a href="https://lnkd.in/p/ghdWPVi5">Finalist</a> in the WISER Education Challenge</p></div>
+    <div class="say"><p>You write two gates and the machine may run six. I built a 3D city so you can follow a quantum program through every step in between.</p>
+<!-- when-qsimcity:start -->
+    <p class="when"><time datetime="2026-07-30">30 July</time></p>
+<!-- when-qsimcity:end -->
+    <p class="links"><a href="https://qsimcity.vercel.app">Visit the city</a><a href="https://github.com/dorakingx/QSimCity">Code</a></p></div>
+  </article>
+
+  <article class="work side" id="w-musiq">
+    <a class="pic" href="https://musiquantum.vercel.app"><img src="img/musiq-wave.webp" width="1600" height="1000" loading="lazy" alt="Musiq: a circuit of four qubits, and below it the sound wave it makes"></a>
+    <div class="head"><h3>Musiq</h3></div>
+    <div class="say"><p>Draw a quantum circuit and press play. Each possible outcome is a pitch, and the likelier it is, the louder it plays.</p>
+<!-- when-musiq:start -->
+    <p class="when"><time datetime="2026-02-20">20 February</time></p>
+<!-- when-musiq:end -->
+    <p class="links"><a href="https://musiquantum.vercel.app">Listen</a><a href="https://github.com/dorakingx/musiq">Code</a></p></div>
+  </article>
+
+
+  <article class="work wide" id="w-novelpilot">
+    <a class="pic" href="https://novelpilot.vercel.app"><picture><source media="(max-width: 60rem)" srcset="img/novelpilot-page.webp" width="1200" height="945"><img src="img/novelpilot-desk.webp" width="1800" height="1046" loading="lazy" alt="NovelPilot: a manuscript in the middle, chapters on the left, AI suggestions on the right"></picture></a>
+    <div class="head"><h3>NovelPilot</h3></div>
+    <div class="say"><p>A writing studio for novelists. Chapters, characters and an AI helper share one desk, and you decide what stays.</p>
+<!-- when-novelpilot:start -->
+    <p class="when"><time datetime="2026-05-22">22 May</time></p>
+<!-- when-novelpilot:end -->
+    <p class="links"><a href="https://novelpilot.vercel.app">Start writing</a><a href="https://github.com/dorakingx/novelpilot">Code</a></p></div>
+  </article>
+
+
+  <article class="work slim" id="w-qisquiz">
+    <a class="pic" href="https://qisquiz.vercel.app"><img src="img/qisquiz-card.webp" width="1500" height="1200" loading="lazy" alt="A Qisquiz question: which gate swaps 0 and 1? The X gate, marked correct, with the reason"></a>
+    <div class="head"><h3>Qisquiz</h3></div>
+    <div class="say"><p>321 practice questions and full mock exams for IBM’s Qiskit certification. Every answer comes with the reason.</p>
+<!-- when-qisquiz:start -->
+    <p class="when"><time datetime="2026-05-14">14 May</time></p>
+<!-- when-qisquiz:end -->
+    <p class="links"><a href="https://qisquiz.vercel.app/quiz">Try a question</a><a href="https://github.com/dorakingx/qisquiz">Code</a></p></div>
+  </article>
+
+  <h2 class="more">Three more worth opening</h2>
+
+  <article class="work third" id="w-code-205">
+    <a class="pic ink" href="https://dev.to/doraking/how-i-cut-a-quantum-code-from-256-to-205-qubits-and-tied-for-first-in-the-2d-local-sprint-jo9">
+<!-- code:start -->
+      <svg viewBox="-.6 -.6 23.2 16.2" role="img" aria-label="The real layout of the code: 205 qubits as dots, joined by the checks that watch over them"><path class="x" d="M0.5 0.5L0.5 1.5M1.5 0.5L2.5 0.5L1.5 1.5L2.5 1.5ZM10.5 0.5L10.5 1.5M11.5 0.5L12.5 0.5L11.5 1.5L12.5 1.5ZM16.5 0.5L16.5 2.5M0.5 1.5L1.5 1.5L1.5 2.5L0.5 3.5ZM2.5 1.5L3.5 1.5L2.5 2.5L3.5 2.5ZM4.5 1.5L5.5 1.5L4.5 2.5L5.5 2.5ZM10.5 1.5L11.5 1.5L11.5 2.5L10.5 3.5ZM12.5 1.5L13.5 1.5L12.5 2.5L13.5 2.5ZM14.5 1.5L14.5 2.5L15.5 2.5ZM1.5 2.5L2.5 2.5L1.5 3.5L2.5 3.5ZM3.5 2.5L4.5 2.5L3.5 3.5L4.5 3.5ZM5.5 2.5L5.5 3.5L6.5 3.5ZM11.5 2.5L12.5 2.5L11.5 3.5L12.5 3.5ZM13.5 2.5L14.5 2.5L13.5 3.5L14.5 3.5ZM15.5 2.5L16.5 2.5L15.5 3.5L16.5 3.5ZM0.5 3.5L1.5 3.5L0.5 4.5L1.5 4.5ZM2.5 3.5L3.5 3.5L2.5 4.5L3.5 4.5ZM4.5 3.5L5.5 3.5L4.5 4.5L5.5 4.5ZM6.5 3.5L6.5 4.5L7.5 4.5ZM8.5 4.5L9.5 4.5M10.5 3.5L11.5 3.5L10.5 4.5L11.5 4.5ZM12.5 3.5L13.5 3.5L12.5 4.5L13.5 4.5ZM14.5 3.5L15.5 3.5L14.5 4.5L15.5 4.5ZM16.5 3.5L16.5 4.5L17.5 4.5ZM18.5 4.5L19.5 4.5M0.5 4.5L0.5 5.5M1.5 4.5L2.5 4.5L1.5 5.5L2.5 5.5ZM3.5 4.5L4.5 4.5L3.5 5.5L4.5 5.5ZM5.5 4.5L6.5 4.5L5.5 5.5L6.5 5.5ZM7.5 4.5L8.5 4.5L7.5 5.5L8.5 5.5ZM9.5 4.5L10.5 4.5L9.5 5.5L10.5 5.5ZM11.5 4.5L12.5 4.5L11.5 5.5L12.5 5.5ZM13.5 4.5L14.5 4.5L13.5 5.5L14.5 5.5ZM15.5 4.5L16.5 4.5L15.5 5.5L16.5 5.5ZM17.5 4.5L18.5 4.5L17.5 5.5L18.5 5.5ZM19.5 4.5L21.5 4.5L19.5 5.5L20.5 5.5ZM0.5 5.5L1.5 5.5L0.5 6.5L1.5 6.5ZM2.5 5.5L3.5 5.5L2.5 6.5ZM4.5 5.5L5.5 5.5L5.5 6.5ZM6.5 5.5L7.5 5.5L6.5 6.5L7.5 6.5ZM8.5 5.5L9.5 5.5L8.5 6.5L9.5 6.5ZM10.5 5.5L11.5 5.5L10.5 6.5L11.5 6.5ZM12.5 5.5L13.5 5.5L12.5 6.5ZM14.5 5.5L15.5 5.5L14.5 6.5L15.5 6.5ZM16.5 5.5L17.5 5.5L16.5 6.5L17.5 6.5ZM18.5 5.5L19.5 5.5L18.5 6.5L19.5 6.5ZM7.5 6.5L8.5 6.5L7.5 7.5L8.5 7.5ZM9.5 6.5L10.5 6.5L9.5 7.5L10.5 7.5ZM15.5 6.5L16.5 6.5L15.5 7.5L16.5 7.5ZM17.5 6.5L18.5 6.5L17.5 7.5L18.5 7.5ZM19.5 6.5L20.5 6.5L19.5 7.5L20.5 7.5ZM6.5 7.5L7.5 7.5L6.5 8.5L7.5 8.5ZM8.5 7.5L9.5 7.5L8.5 8.5L9.5 8.5ZM10.5 7.5L11.5 7.5L10.5 8.5L11.5 8.5ZM16.5 7.5L17.5 7.5L16.5 8.5L17.5 8.5ZM18.5 7.5L19.5 7.5L18.5 8.5L19.5 8.5ZM0.5 8.5L0.5 9.5M2.5 8.5L1.5 9.5L2.5 9.5ZM3.5 8.5L4.5 8.5L3.5 9.5L4.5 9.5ZM5.5 8.5L6.5 8.5L5.5 9.5L6.5 9.5ZM7.5 8.5L8.5 8.5L7.5 9.5L8.5 9.5ZM9.5 8.5L10.5 8.5L9.5 9.5L10.5 9.5ZM11.5 8.5L12.5 8.5L11.5 9.5L12.5 9.5ZM14.5 8.5L13.5 9.5L14.5 9.5ZM15.5 8.5L16.5 8.5L15.5 9.5L16.5 9.5ZM17.5 8.5L18.5 8.5L17.5 9.5L18.5 9.5ZM19.5 8.5L20.5 8.5L19.5 9.5L20.5 9.5ZM0.5 9.5L1.5 9.5L1.5 10.5ZM2.5 9.5L3.5 9.5L2.5 10.5L3.5 10.5ZM4.5 9.5L5.5 9.5L4.5 10.5L5.5 10.5ZM10.5 9.5L11.5 9.5L10.5 10.5L11.5 10.5ZM12.5 9.5L13.5 9.5L12.5 10.5L13.5 10.5ZM14.5 9.5L15.5 9.5L14.5 10.5L15.5 10.5ZM16.5 9.5L17.5 9.5L16.5 10.5ZM1.5 10.5L2.5 10.5L1.5 11.5L2.5 11.5ZM3.5 10.5L4.5 10.5L3.5 11.5L4.5 11.5ZM5.5 10.5L6.5 10.5L5.5 11.5L6.5 11.5ZM6.5 9.5L7.5 9.5L6.5 10.5ZM8.5 9.5L9.5 9.5L10.5 10.5L10.5 11.5ZM11.5 10.5L12.5 10.5L11.5 11.5L12.5 11.5ZM13.5 10.5L14.5 10.5L13.5 11.5L14.5 11.5ZM15.5 10.5L16.5 10.5L15.5 11.5ZM18.5 9.5L19.5 9.5M2.5 11.5L3.5 11.5L2.5 12.5L3.5 12.5ZM4.5 11.5L5.5 11.5L4.5 12.5L5.5 12.5ZM6.5 11.5L6.5 12.5M10.5 11.5L11.5 11.5L10.5 12.5L11.5 12.5ZM12.5 11.5L13.5 11.5L12.5 12.5L13.5 12.5ZM1.5 11.5L2.5 12.5L2.5 13.5L0.5 14.5ZM3.5 12.5L4.5 12.5L3.5 13.5L4.5 13.5ZM5.5 12.5L6.5 12.5L5.5 13.5L6.5 14.5ZM11.5 12.5L12.5 12.5L11.5 13.5L12.5 13.5ZM13.5 12.5L14.5 12.5L13.5 13.5L14.5 13.5ZM14.5 11.5L15.5 11.5L14.5 12.5L15.5 13.5ZM1.5 11.5L0.5 13.5M10.5 12.5L10.5 13.5M14.5 13.5L15.5 13.5L14.5 14.5L15.5 14.5Z"/><path class="z" d="M1.5 0.5L2.5 0.5M11.5 0.5L12.5 0.5M16.5 0.5L14.5 1.5L15.5 2.5L16.5 2.5ZM0.5 0.5L1.5 0.5L0.5 1.5L1.5 1.5ZM2.5 0.5L2.5 1.5L3.5 1.5ZM4.5 1.5L5.5 1.5M10.5 0.5L11.5 0.5L10.5 1.5L11.5 1.5ZM12.5 0.5L12.5 1.5L13.5 1.5ZM1.5 1.5L2.5 1.5L1.5 2.5L2.5 2.5ZM3.5 1.5L4.5 1.5L3.5 2.5L4.5 2.5ZM11.5 1.5L12.5 1.5L11.5 2.5L12.5 2.5ZM13.5 1.5L14.5 1.5L13.5 2.5L14.5 2.5ZM1.5 2.5L0.5 3.5L1.5 3.5ZM2.5 2.5L3.5 2.5L2.5 3.5L3.5 3.5ZM4.5 2.5L5.5 2.5L4.5 3.5L5.5 3.5ZM11.5 2.5L10.5 3.5L11.5 3.5ZM12.5 2.5L13.5 2.5L12.5 3.5L13.5 3.5ZM14.5 2.5L15.5 2.5L14.5 3.5L15.5 3.5ZM1.5 3.5L2.5 3.5L1.5 4.5L2.5 4.5ZM3.5 3.5L4.5 3.5L3.5 4.5L4.5 4.5ZM5.5 3.5L6.5 3.5L5.5 4.5L6.5 4.5ZM11.5 3.5L12.5 3.5L11.5 4.5L12.5 4.5ZM13.5 3.5L14.5 3.5L13.5 4.5L14.5 4.5ZM15.5 3.5L16.5 3.5L15.5 4.5L16.5 4.5ZM0.5 4.5L1.5 4.5L0.5 5.5L1.5 5.5ZM2.5 4.5L3.5 4.5L2.5 5.5L3.5 5.5ZM4.5 4.5L5.5 4.5L4.5 5.5L5.5 5.5ZM6.5 4.5L7.5 4.5L6.5 5.5L7.5 5.5ZM8.5 4.5L9.5 4.5L8.5 5.5L9.5 5.5ZM10.5 4.5L11.5 4.5L10.5 5.5L11.5 5.5ZM12.5 4.5L13.5 4.5L12.5 5.5L13.5 5.5ZM14.5 4.5L15.5 4.5L14.5 5.5L15.5 5.5ZM16.5 4.5L17.5 4.5L16.5 5.5L17.5 5.5ZM18.5 4.5L19.5 4.5L18.5 5.5L19.5 5.5ZM21.5 4.5L20.5 5.5M1.5 5.5L2.5 5.5L1.5 6.5L2.5 6.5ZM5.5 5.5L6.5 5.5L5.5 6.5L6.5 6.5ZM7.5 5.5L8.5 5.5L7.5 6.5L8.5 6.5ZM9.5 5.5L10.5 5.5L9.5 6.5L10.5 6.5ZM11.5 5.5L12.5 5.5L11.5 6.5L12.5 6.5ZM15.5 5.5L16.5 5.5L15.5 6.5L16.5 6.5ZM17.5 5.5L18.5 5.5L17.5 6.5L18.5 6.5ZM19.5 5.5L20.5 5.5L19.5 6.5L20.5 6.5ZM20.5 6.5L20.5 7.5M0.5 6.5L1.5 6.5M3.5 5.5L4.5 5.5L2.5 6.5L5.5 6.5ZM6.5 6.5L7.5 6.5L6.5 7.5L7.5 7.5ZM8.5 6.5L9.5 6.5L8.5 7.5L9.5 7.5ZM10.5 6.5L11.5 6.5L10.5 7.5L11.5 7.5ZM13.5 5.5L14.5 5.5L12.5 6.5L14.5 6.5ZM14.5 6.5L15.5 6.5L15.5 7.5ZM16.5 6.5L17.5 6.5L16.5 7.5L17.5 7.5ZM18.5 6.5L19.5 6.5L18.5 7.5L19.5 7.5ZM0.5 8.5L2.5 8.5L0.5 9.5L1.5 9.5ZM3.5 8.5L4.5 8.5M6.5 7.5L5.5 8.5L6.5 8.5ZM7.5 7.5L8.5 7.5L7.5 8.5L8.5 8.5ZM9.5 7.5L10.5 7.5L9.5 8.5L10.5 8.5ZM11.5 7.5L11.5 8.5L12.5 8.5ZM15.5 7.5L16.5 7.5L15.5 8.5L16.5 8.5ZM17.5 7.5L18.5 7.5L17.5 8.5L18.5 8.5ZM19.5 7.5L20.5 7.5L19.5 8.5L20.5 8.5ZM2.5 8.5L3.5 8.5L2.5 9.5L3.5 9.5ZM4.5 8.5L5.5 8.5L4.5 9.5L5.5 9.5ZM6.5 8.5L7.5 8.5L6.5 9.5L7.5 9.5ZM8.5 8.5L9.5 8.5L8.5 9.5L9.5 9.5ZM10.5 8.5L11.5 8.5L10.5 9.5L11.5 9.5ZM12.5 8.5L14.5 8.5L12.5 9.5L13.5 9.5ZM14.5 8.5L15.5 8.5L14.5 9.5L15.5 9.5ZM16.5 8.5L17.5 8.5L16.5 9.5L17.5 9.5ZM18.5 8.5L19.5 8.5L18.5 9.5L19.5 9.5ZM20.5 8.5L20.5 9.5M1.5 9.5L2.5 9.5L1.5 10.5L2.5 10.5ZM3.5 9.5L4.5 9.5L3.5 10.5L4.5 10.5ZM5.5 9.5L6.5 9.5L5.5 10.5L6.5 10.5ZM9.5 9.5L10.5 9.5L10.5 10.5ZM11.5 9.5L12.5 9.5L11.5 10.5L12.5 10.5ZM13.5 9.5L14.5 9.5L13.5 10.5L14.5 10.5ZM15.5 9.5L16.5 9.5L15.5 10.5L16.5 10.5ZM2.5 10.5L3.5 10.5L2.5 11.5L3.5 11.5ZM4.5 10.5L5.5 10.5L4.5 11.5L5.5 11.5ZM10.5 10.5L11.5 10.5L10.5 11.5L11.5 11.5ZM12.5 10.5L13.5 10.5L12.5 11.5L13.5 11.5ZM14.5 10.5L15.5 10.5L14.5 11.5L15.5 11.5ZM1.5 11.5L2.5 11.5L2.5 12.5L0.5 13.5ZM3.5 11.5L4.5 11.5L3.5 12.5L4.5 12.5ZM5.5 11.5L6.5 11.5L5.5 12.5L6.5 12.5ZM11.5 11.5L12.5 11.5L11.5 12.5L12.5 12.5ZM13.5 11.5L14.5 11.5L13.5 12.5L14.5 12.5ZM2.5 12.5L3.5 12.5L2.5 13.5L3.5 13.5ZM4.5 12.5L5.5 12.5L4.5 13.5L5.5 13.5ZM10.5 12.5L11.5 12.5L10.5 13.5L11.5 13.5ZM12.5 12.5L13.5 12.5L12.5 13.5L13.5 13.5ZM14.5 12.5L14.5 13.5L15.5 13.5ZM3.5 13.5L4.5 13.5M5.5 13.5L6.5 14.5M11.5 13.5L12.5 13.5M13.5 13.5L14.5 13.5L14.5 14.5ZM2.5 13.5L0.5 14.5M14.5 14.5L15.5 14.5"/><path class="q" d="M0.5 0.5h0M1.5 0.5h0M2.5 0.5h0M10.5 0.5h0M11.5 0.5h0M12.5 0.5h0M16.5 0.5h0M0.5 1.5h0M1.5 1.5h0M2.5 1.5h0M3.5 1.5h0M4.5 1.5h0M5.5 1.5h0M10.5 1.5h0M11.5 1.5h0M12.5 1.5h0M13.5 1.5h0M14.5 1.5h0M1.5 2.5h0M2.5 2.5h0M3.5 2.5h0M4.5 2.5h0M5.5 2.5h0M11.5 2.5h0M12.5 2.5h0M13.5 2.5h0M14.5 2.5h0M15.5 2.5h0M16.5 2.5h0M0.5 3.5h0M1.5 3.5h0M2.5 3.5h0M3.5 3.5h0M4.5 3.5h0M5.5 3.5h0M6.5 3.5h0M10.5 3.5h0M11.5 3.5h0M12.5 3.5h0M13.5 3.5h0M14.5 3.5h0M15.5 3.5h0M16.5 3.5h0M0.5 4.5h0M1.5 4.5h0M2.5 4.5h0M3.5 4.5h0M4.5 4.5h0M5.5 4.5h0M6.5 4.5h0M7.5 4.5h0M8.5 4.5h0M9.5 4.5h0M10.5 4.5h0M11.5 4.5h0M12.5 4.5h0M13.5 4.5h0M14.5 4.5h0M15.5 4.5h0M16.5 4.5h0M17.5 4.5h0M18.5 4.5h0M19.5 4.5h0M21.5 4.5h0M0.5 5.5h0M1.5 5.5h0M2.5 5.5h0M3.5 5.5h0M4.5 5.5h0M5.5 5.5h0M6.5 5.5h0M7.5 5.5h0M8.5 5.5h0M9.5 5.5h0M10.5 5.5h0M11.5 5.5h0M12.5 5.5h0M13.5 5.5h0M14.5 5.5h0M15.5 5.5h0M16.5 5.5h0M17.5 5.5h0M18.5 5.5h0M19.5 5.5h0M20.5 5.5h0M0.5 6.5h0M1.5 6.5h0M2.5 6.5h0M5.5 6.5h0M6.5 6.5h0M7.5 6.5h0M8.5 6.5h0M9.5 6.5h0M10.5 6.5h0M11.5 6.5h0M12.5 6.5h0M14.5 6.5h0M15.5 6.5h0M16.5 6.5h0M17.5 6.5h0M18.5 6.5h0M19.5 6.5h0M20.5 6.5h0M6.5 7.5h0M7.5 7.5h0M8.5 7.5h0M9.5 7.5h0M10.5 7.5h0M11.5 7.5h0M15.5 7.5h0M16.5 7.5h0M17.5 7.5h0M18.5 7.5h0M19.5 7.5h0M20.5 7.5h0M0.5 8.5h0M2.5 8.5h0M3.5 8.5h0M4.5 8.5h0M5.5 8.5h0M6.5 8.5h0M7.5 8.5h0M8.5 8.5h0M9.5 8.5h0M10.5 8.5h0M11.5 8.5h0M12.5 8.5h0M14.5 8.5h0M15.5 8.5h0M16.5 8.5h0M17.5 8.5h0M18.5 8.5h0M19.5 8.5h0M20.5 8.5h0M0.5 9.5h0M1.5 9.5h0M2.5 9.5h0M3.5 9.5h0M4.5 9.5h0M5.5 9.5h0M6.5 9.5h0M7.5 9.5h0M8.5 9.5h0M9.5 9.5h0M10.5 9.5h0M11.5 9.5h0M12.5 9.5h0M13.5 9.5h0M14.5 9.5h0M15.5 9.5h0M16.5 9.5h0M17.5 9.5h0M18.5 9.5h0M19.5 9.5h0M20.5 9.5h0M1.5 10.5h0M2.5 10.5h0M3.5 10.5h0M4.5 10.5h0M5.5 10.5h0M6.5 10.5h0M10.5 10.5h0M11.5 10.5h0M12.5 10.5h0M13.5 10.5h0M14.5 10.5h0M15.5 10.5h0M16.5 10.5h0M1.5 11.5h0M2.5 11.5h0M3.5 11.5h0M4.5 11.5h0M5.5 11.5h0M6.5 11.5h0M10.5 11.5h0M11.5 11.5h0M12.5 11.5h0M13.5 11.5h0M14.5 11.5h0M15.5 11.5h0M2.5 12.5h0M3.5 12.5h0M4.5 12.5h0M5.5 12.5h0M6.5 12.5h0M10.5 12.5h0M11.5 12.5h0M12.5 12.5h0M13.5 12.5h0M14.5 12.5h0M0.5 13.5h0M2.5 13.5h0M3.5 13.5h0M4.5 13.5h0M5.5 13.5h0M10.5 13.5h0M11.5 13.5h0M12.5 13.5h0M13.5 13.5h0M14.5 13.5h0M15.5 13.5h0M0.5 14.5h0M6.5 14.5h0M14.5 14.5h0M15.5 14.5h0"/></svg>
+<!-- code:end -->
+    </a>
+    <h3>256 qubits, cut to 205</h3>
+    <p>51 fewer qubits, and it still takes six errors to break. The price is longer connections. It helped me tie for first in the flat-layout category of a quantum-code contest. Every dot is a qubit.</p>
+    <p class="links"><a href="https://dev.to/doraking/how-i-cut-a-quantum-code-from-256-to-205-qubits-and-tied-for-first-in-the-2d-local-sprint-jo9">How I did it</a><a href="https://github.com/unitaryfoundation/qldpc-challenge/pull/1615">Pull request</a></p>
+  </article>
+
+  <article class="work third" id="w-llm-vqc">
+    <a class="pic paper" href="https://github.com/dorakingx/llm-vqc/blob/main/GSoC2026_FINAL_REPORT.md">
+      <span class="score"><b>6/6</b><span>AI beat random search</span><i class="pips six" aria-hidden="true"></i></span>
+      <span class="score"><b>2/6</b><span>Past scores helped</span><i class="pips two" aria-hidden="true"></i></span>
+    </a>
+    <h3>LLM-VQC</h3>
+    <p>For Google Summer of Code, I let a language model design quantum circuits. It beat random search on average in all six settings. Letting it see its past scores helped in only two.</p>
+    <p class="links"><a href="https://github.com/dorakingx/llm-vqc/blob/main/GSoC2026_FINAL_REPORT.md">Read the report</a><a href="https://github.com/dorakingx/llm-vqc">Code</a></p>
+  </article>
+
+  <article class="work third" id="w-entrotter">
+    <a class="pic" href="https://entrotter.vercel.app"><img src="img/entrotter.webp" width="1600" height="1000" loading="lazy" alt="Entrotter: a glowing purple spaceship above orbit lines"></a>
+    <h3>Entrotter</h3>
+    <p>A time machine for AI agents that trade. Go back to one decision, change it, and compare what follows. It is a simulator, so no real money moves.</p>
+    <p class="links"><a href="https://entrotter.vercel.app">See a recorded run</a><a href="https://github.com/dorakingx/entrotter">Code</a></p>
+  </article>
+</section>
+
+<section class="index wrap" id="index" aria-labelledby="idx-h" tabindex="-1">
+  <h2 id="idx-h">All 36</h2>
+  <div class="filters" role="group" aria-label="Show" hidden></div>
+<!-- list:start -->
+  <section class="month" aria-labelledby="m-2026-02"><h3 id="m-2026-02">February<svg viewBox="0 0 38 36" aria-hidden="true"><path d="M0 21.4h10v14.6h-10zM14 28.7h10v7.3h-10zM28 18.4h10v17.6h-10z"/></svg></h3>
+  <ol class="list">
+    <li data-id="iquhack" data-kind="quantum"><a href="https://github.com/dorakingx/iquhack2026-superquantum"><img src="img/iquhack-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>iQuHACK: Superquantum</strong><span class="what">Eleven quantum operations rebuilt from a tiny set of gates, over a hackathon weekend.</span><span class="meta2"><time datetime="2026-02-01">1 February</time><span>Quantum</span></span></span></a></li>
+    <li data-id="autocfo" data-kind="onchain"><a href="https://autocfo-mauve.vercel.app"><img src="img/autocfo-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>AutoCFO</strong><span class="what">A prototype agent that looks after an online group’s shared money and payroll.</span><span class="meta2"><time datetime="2026-02-02">2 February</time><span>Blockchain</span></span></span></a></li>
+    <li data-id="musiq" data-kind="quantum" class="pick"><a href="https://musiquantum.vercel.app"><img src="img/musiq-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>Musiq</strong><span class="what">Draw a quantum circuit, then listen to it. Each possible outcome becomes a pitch.</span><span class="meta2"><time datetime="2026-02-20">20 February</time><span>Quantum</span></span></span></a></li>
+  </ol></section>
+  <section class="month empty"><h3>March</h3><p>No new project.</p></section>
+  <section class="month" aria-labelledby="m-2026-04"><h3 id="m-2026-04">April<svg viewBox="0 0 24 36" aria-hidden="true"><path d="M0 25.9h10v10.1h-10zM14 25.9h10v10.1h-10z"/></svg></h3>
+  <ol class="list">
+    <li data-id="openmetadata" data-kind="ai"><a href="https://github.com/dorakingx/openmetadata-mcp-server"><img src="img/openmetadata-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>OpenMetadata MCP Server</strong><span class="what">Lets an AI agent search a data catalogue, look for personal data and tag it.</span><span class="meta2"><time datetime="2026-04-20">20 April</time><span>AI tools</span></span></span></a></li>
+    <li data-id="warashibe" data-kind="onchain"><a href="https://warashibeprotocol.vercel.app"><img src="img/warashibe-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>Warashibe Protocol</strong><span class="what">A prototype agent that suggests NFT swaps, starting from one straw, after the Japanese folk tale.</span><span class="meta2"><time datetime="2026-04-27">27 April</time><span>Blockchain</span></span></span></a></li>
+  </ol></section>
+  <section class="month" aria-labelledby="m-2026-05"><h3 id="m-2026-05">May<svg viewBox="0 0 80 36" aria-hidden="true"><path d="M0 24.8h10v11.2h-10zM14 25.0h10v11.0h-10zM28 23.7h10v12.3h-10zM42 27.0h10v9.0h-10zM56 26.3h10v9.7h-10zM70 16.3h10v19.7h-10z"/></svg></h3>
+  <ol class="list">
+    <li data-id="pqstorage" data-kind="onchain"><a href="https://pq-sovereign-storage.vercel.app"><img src="img/pqstorage-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>PQ Sovereign Storage</strong><span class="what">A prototype that encrypts files before upload, built with a post-quantum world in mind.</span><span class="meta2"><time datetime="2026-05-12">12 May</time><span>Blockchain</span></span></span></a></li>
+    <li data-id="qisquiz" data-kind="quantum" class="pick"><a href="https://qisquiz.vercel.app"><img src="img/qisquiz-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>Qisquiz</strong><span class="what">Practice questions and full mock exams for IBM’s Qiskit certification.</span><span class="meta2"><time datetime="2026-05-14">14 May</time><span>Quantum</span></span></span></a></li>
+    <li data-id="arxiom" data-kind="onchain"><a href="https://arxiom.vercel.app"><img src="img/arxiom-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>arXiom</strong><span class="what">People post hard problems with a bounty. AI agents solve them and pay each other.</span><span class="meta2"><time datetime="2026-05-16">16 May</time><span>Blockchain</span></span></span></a></li>
+    <li data-id="qie" data-kind="onchain"><a href="https://qie-reputation-pay.vercel.app"><img src="img/qie-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>QIE Reputation Pay</strong><span class="what">Escrow payments for freelancers, with a reputation they can carry away.</span><span class="meta2"><time datetime="2026-05-19">19 May</time><span>Blockchain</span></span></span></a></li>
+    <li data-id="talk2buy" data-kind="ai"><a href="https://talk2buy-storefront.vercel.app"><img src="img/talk2buy-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>Talk2Buy</strong><span class="what">A shop you talk to. The voice assistant previews a product and takes you to checkout.</span><span class="meta2"><time datetime="2026-05-21">21 May</time><span>AI tools</span></span></span></a></li>
+    <li data-id="novelpilot" data-kind="play" class="pick"><a href="https://novelpilot.vercel.app"><img src="img/novelpilot-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>NovelPilot</strong><span class="what">A writing studio for novelists. AI suggests, and you accept or undo each change.</span><span class="meta2"><time datetime="2026-05-22">22 May</time><span>Play and learn</span></span></span></a></li>
+  </ol></section>
+  <section class="month" aria-labelledby="m-2026-06"><h3 id="m-2026-06">June<svg viewBox="0 0 66 36" aria-hidden="true"><path d="M0 28.7h10v7.3h-10zM14 26.3h10v9.7h-10zM28 26.3h10v9.7h-10zM42 25.3h10v10.7h-10zM56 16.1h10v19.9h-10z"/></svg></h3>
+  <ol class="list">
+    <li data-id="mantle" data-kind="onchain"><a href="https://mantle-agent-treasury-duel.vercel.app"><img src="img/mantle-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>Mantle Treasury Duel</strong><span class="what">An AI proposes how to run a treasury, a human approves, and the decision is recorded.</span><span class="meta2"><time datetime="2026-06-01">1 June</time><span>Blockchain</span></span></span></a></li>
+    <li data-id="tracecoach" data-kind="ai"><a href="https://tracecoach-agent-hskfubefuq-an.a.run.app"><img src="img/tracecoach-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>TraceCoach</strong><span class="what">An agent that reads its own traces and suggests better instructions for itself.</span><span class="meta2"><time datetime="2026-06-01">1 June</time><span>AI tools</span></span></span></a></li>
+    <li data-id="walrus" data-kind="onchain"><a href="https://walrus-proof-agent.vercel.app"><img src="img/walrus-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>Walrus Proof Agent</strong><span class="what">Turns an agent’s decisions into an audit trail that anyone can check.</span><span class="meta2"><time datetime="2026-06-02">2 June</time><span>Blockchain</span></span></span></a></li>
+    <li data-id="arbigame" data-kind="onchain"><a href="https://arbigame-agent.vercel.app"><img src="img/arbigame-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>ArbiGame Agent</strong><span class="what">Describe an idea in plain words and get a starter dice game for a test blockchain.</span><span class="meta2"><time datetime="2026-06-03">3 June</time><span>Blockchain</span></span></span></a></li>
+    <li data-id="llm-vqc" data-kind="quantum"><a href="https://github.com/dorakingx/llm-vqc"><img src="img/llm-vqc-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>LLM-VQC</strong><span class="what">My Google Summer of Code project. Can a language model design quantum circuits better than chance?</span><span class="meta2"><time datetime="2026-06-10">10 June</time><span>Quantum</span></span></span></a></li>
+  </ol></section>
+  <section class="month" aria-labelledby="m-2026-07"><h3 id="m-2026-07">July<svg viewBox="0 0 52 36" aria-hidden="true"><path d="M0 26.6h10v9.4h-10zM14 29.3h10v6.7h-10zM28 22.0h10v14.0h-10zM42 9.8h10v26.2h-10z"/></svg></h3>
+  <ol class="list">
+    <li data-id="devops" data-kind="ai"><a href="https://devops-agent-x-602964828967.asia-northeast1.run.app"><img src="img/devops-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>DevOps Agent X</strong><span class="what">Explains a server outage like a live sports commentator.</span><span class="meta2"><time datetime="2026-07-05">5 July</time><span>AI tools</span></span></span></a></li>
+    <li data-id="nimiq" data-kind="onchain"><a href="https://nimiq-roundtrip.vercel.app"><img src="img/nimiq-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>Roundtrip</strong><span class="what">Split a group trip and settle the balance with one tap.</span><span class="meta2"><time datetime="2026-07-10">10 July</time><span>Blockchain</span></span></span></a></li>
+    <li data-id="aiterval" data-kind="play"><a href="https://aiterval-build-week.vercel.app"><img src="img/aiterval-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>AIterval</strong><span class="what">Turns the wait for an AI’s answer into 15 to 90 seconds of English listening.</span><span class="meta2"><time datetime="2026-07-18">18 July</time><span>Play and learn</span></span></span></a></li>
+    <li data-id="qsimcity" data-kind="quantum" class="pick"><a href="https://qsimcity.vercel.app"><img src="img/qsimcity-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>QSimCity</strong><span class="what">A 3D city that shows what really happens to a quantum program between writing it and getting a result.</span><b class="won">Finalist, WISER Education Challenge</b><span class="meta2"><time datetime="2026-07-30">30 July</time><span>Quantum</span></span></span></a></li>
+  </ol></section>
+  <section class="month" aria-labelledby="m-2026-08"><h3 id="m-2026-08">August<svg viewBox="0 0 52 36" aria-hidden="true"><path d="M0 27.0h10v9.0h-10zM14 14.7h10v21.3h-10zM28 20.4h10v15.6h-10zM42 28.2h10v7.8h-10z"/></svg></h3>
+  <ol class="list">
+    <li data-id="paper2proof" data-kind="ai"><a href="https://github.com/dorakingx/paper2proof"><img src="img/paper2proof-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>Paper2Proof</strong><span class="what">Six agents take one claim from a research paper and try to reproduce it.</span><span class="meta2"><time datetime="2026-08-30">30 August</time><span>AI tools</span></span></span></a></li>
+    <li data-id="planrace" data-kind="onchain"><a href="https://planrace-subnet.vercel.app"><img src="img/planrace-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>PlanRace</strong><span class="what">A prototype where miners compete to speed up a database query. A wrong answer scores nothing.</span><span class="meta2"><time datetime="2026-08-31">31 August</time><span>Blockchain</span></span></span></a></li>
+    <li data-id="portverdict" data-kind="ai"><a href="https://portverdict.vercel.app"><img src="img/portverdict-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>PortVerdict</strong><span class="what">Puts three ways of switching AI models on trial, and picks one only with evidence.</span><span class="meta2"><time datetime="2026-08-31">31 August</time><span>AI tools</span></span></span></a></li>
+    <li data-id="ruleloom" data-kind="ai"><a href="https://ruleloom-nu.vercel.app"><img src="img/ruleloom-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>Ruleloom</strong><span class="what">A studio where a person and an agent design the same card game together.</span><span class="meta2"><time datetime="2026-08-31">31 August</time><span>AI tools</span></span></span></a></li>
+  </ol></section>
+  <section class="month" aria-labelledby="m-2026-09"><h3 id="m-2026-09">September<svg viewBox="0 0 38 36" aria-hidden="true"><path d="M0 26.3h10v9.7h-10zM14 33.0h10v3.0h-10zM28 0.0h10v36.0h-10z"/></svg></h3>
+  <ol class="list">
+    <li data-id="qwitness" data-kind="onchain"><a href="https://qwitness.vercel.app"><img src="img/qwitness-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>QWitness</strong><span class="what">A prototype that gives AI agents signed receipts for market data, using post-quantum signatures.</span><span class="meta2"><time datetime="2026-09-12">12 September</time><span>Blockchain</span></span></span></a></li>
+    <li data-id="code-205" data-kind="quantum"><a href="https://dev.to/doraking/how-i-cut-a-quantum-code-from-256-to-205-qubits-and-tied-for-first-in-the-2d-local-sprint-jo9"><img src="img/code-205-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>256 qubits, cut to 205</strong><span class="what">51 fewer qubits, and it still takes six errors to break. It helped me tie for first in one category of a quantum-code contest.</span><span class="meta2"><time datetime="2026-09-19">19 September</time><span>Quantum</span></span></span></a></li>
+    <li data-id="entrotter" data-kind="onchain"><a href="https://entrotter.vercel.app"><img src="img/entrotter-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>Entrotter</strong><span class="what">A time machine for trading agents. Rewind a decision, change it, and compare what follows.</span><span class="meta2"><time datetime="2026-09-19">19 September</time><span>Blockchain</span></span></span></a></li>
+  </ol></section>
+  <section class="month" aria-labelledby="m-2026-10"><h3 id="m-2026-10">October<svg viewBox="0 0 24 36" aria-hidden="true"><path d="M0 21.4h10v14.6h-10zM14 10.7h10v25.3h-10z"/></svg></h3>
+  <ol class="list">
+    <li data-id="pact" data-kind="ai"><a href="https://pact-agent-commerce.vercel.app"><img src="img/pact-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>PACT</strong><span class="what">AI agents make a deal. PayPal pays only after the work is checked, in a sandbox.</span><span class="meta2"><time datetime="2026-10-05">5 October</time><span>AI tools</span></span></span></a></li>
+    <li data-id="q11" data-kind="quantum" class="pick"><a href="https://q11-emergency.vercel.app"><img src="img/q11-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>Q11 Emergency</strong><span class="what">Send fire crews to fires you cannot see. The alarms are your only clue, just like in quantum error correction.</span><b class="won">1st of 23 at the IIIT Dharwad node, Qollab × IonQ Global Quantum Hackathon</b><span class="meta2"><time datetime="2026-10-10">10 October</time><span>Quantum</span></span></span></a></li>
+  </ol></section>
+  <section class="month" aria-labelledby="m-2026-11"><h3 id="m-2026-11">November<svg viewBox="0 0 52 36" aria-hidden="true"><path d="M0 33.0h10v3.0h-10zM14 24.8h10v11.2h-10zM28 25.3h10v10.7h-10zM42 27.0h10v9.0h-10z"/></svg></h3>
+  <ol class="list">
+    <li data-id="gachorama" data-kind="play"><a href="https://dev.to/doraking/gachorama-a-free-daily-capsule-toy-game-inside-a-reddit-post-reddit-game-of-the-day-hackathon-4h3g"><img src="img/gachorama-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>Gachorama</strong><span class="what">A free capsule-toy machine inside a Reddit post. Three turns a day.</span><span class="meta2"><time datetime="2026-11-21">21 November</time><span>Play and learn</span></span></span></a></li>
+    <li data-id="donotmix" data-kind="ai"><a href="https://github.com/dorakingx/donotmix"><img src="img/donotmix-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>DoNotMix</strong><span class="what">Finds the feature flags that are safe alone and dangerous together.</span><span class="meta2"><time datetime="2026-11-27">27 November</time><span>AI tools</span></span></span></a></li>
+    <li data-id="looplasso" data-kind="ai"><a href="https://github.com/dorakingx/looplasso"><img src="img/looplasso-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>LoopLasso</strong><span class="what">Stops an AI agent that is going in circles, then hands the job to one with fewer powers.</span><span class="meta2"><time datetime="2026-11-28">28 November</time><span>AI tools</span></span></span></a></li>
+    <li data-id="adaptive-trotter" data-kind="quantum"><a href="https://github.com/dorakingx/adaptive-trotter"><img src="img/adaptive-trotter-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>Adaptive Trotter</strong><span class="what">Picks the settings for a noisy quantum simulation from cheap test runs, never from the answer.</span><span class="meta2"><time datetime="2026-11-29">29 November</time><span>Quantum</span></span></span></a></li>
+  </ol></section>
+  <section class="month" aria-labelledby="m-2026-12"><h3 id="m-2026-12">December<svg viewBox="0 0 38 36" aria-hidden="true"><path d="M0 23.0h10v13.0h-10zM14 19.6h10v16.4h-10zM28 2.2h10v33.8h-10z"/></svg></h3>
+  <ol class="list">
+    <li data-id="exitplan" data-kind="onchain"><a href="https://exitplan-phi.vercel.app"><img src="img/exitplan-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>ExitPlan</strong><span class="what">Cash out of a prediction market and see which outcome you give up. Runs on a test network.</span><span class="meta2"><time datetime="2026-12-01">1 December</time><span>Blockchain</span></span></span></a></li>
+    <li data-id="cashrun" data-kind="onchain"><a href="https://cashrun.vercel.app"><img src="img/cashrun-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>CashRun</strong><span class="what">Compares ways to sell part of a token when you need a set amount of cash.</span><span class="meta2"><time datetime="2026-12-02">2 December</time><span>Blockchain</span></span></span></a></li>
+    <li data-id="clauseguard" data-kind="onchain"><a href="https://clauseguard-ivory.vercel.app"><img src="img/clauseguard-c.webp" width="640" height="400" loading="lazy" alt=""><span class="txt"><strong>ClauseGuard</strong><span class="what">Reads the news clause by clause before it lets an agent trade. Test tokens only.</span><span class="meta2"><time datetime="2026-12-04">4 December</time><span>Blockchain</span></span></span></a></li>
+  </ol></section>
+<!-- list:end -->
+</section>
+
+<section class="mistakes" id="wrong" aria-labelledby="wr-h">
+  <div class="wrap">
+    <h2 id="wr-h">Three things I got wrong</h2>
     <ul>
-      <li><span class="n">6 of 6</span><span class="row" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="q">Did score-free proposals beat Random on average?</span></li>
-      <li><span class="n">4 of 6</span><span class="row" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="q">Did that difference reach nominal p &lt; .05?</span></li>
-      <li><span class="n">2 of 6</span><span class="row" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="q">Did iterative feedback beat score-free proposals on average?</span></li>
+<!-- wrong:start -->
+      <li><span class="mark wrong" style="--len:2;--pen:2"><span class="num">82<svg viewBox="0 0 100 19" preserveAspectRatio="none" aria-hidden="true"><path d="M0 15.5C22 10 48 11.5 72 6.5C84 4 93 2.2 100 0.6L99.4 4.4C92 6.6 84 8.6 73 10.8C48 15.6 24 14.6 1 18.4Z"/></svg></span><span class="vh">, corrected: </span><span class="pen">60</span></span><p>I counted 82 quantum states. There were 60. My code treated +0 and −0 as different numbers.</p></li>
+      <li><span class="mark wrong" style="--len:5;--pen:6"><span class="num">Final<svg viewBox="0 0 100 19" preserveAspectRatio="none" aria-hidden="true"><path d="M0 15.5C22 10 48 11.5 72 6.5C84 4 93 2.2 100 0.6L99.4 4.4C92 6.6 84 8.6 73 10.8C48 15.6 24 14.6 1 18.4Z"/></svg></span><span class="vh">, corrected: </span><span class="pen">9 more</span></span><p>My commit message said “Final submission”. Nine more commits followed.</p></li>
+      <li><span class="mark wrong" style="--len:8;--pen:13"><span class="num">Verified<svg viewBox="0 0 100 19" preserveAspectRatio="none" aria-hidden="true"><path d="M0 15.5C22 10 48 11.5 72 6.5C84 4 93 2.2 100 0.6L99.4 4.4C92 6.6 84 8.6 73 10.8C48 15.6 24 14.6 1 18.4Z"/></svg></span><span class="vh">, corrected: </span><span class="pen">never clicked</span></span><p>I wrote that my game’s link to IonQ’s quantum service was verified. My automated tools couldn’t click the button, so I checked it another way. After I submitted, the button turned out to be broken.</p></li>
+<!-- wrong:end -->
     </ul>
-    <figcaption id="pips-c">Three questions about the same six settings. The marks count settings and do not say which ones. This is one experiment and makes no claim of quantum advantage.</figcaption>
-  </figure>
-  <div class="prose">
-    <p>The first comparison told me the model could propose useful circuits without seeing scores. At six qubits, the average fidelity of the autoencoder’s discarded register fell from 0.9222 to 0.8728 when I showed it the scores.</p>
-    <p>In December I wrote about <a href="#same-fidelity">two errors with the same 99.9% gate fidelity</a>. The chance of a wrong readout was the same after one gate. Try forty.</p>
-  </div>
-</section>
-
-<section id="experiment" class="wrap experiment" aria-labelledby="exp-h">
-  <div class="exp-head">
-    <h2 id="exp-h">One fidelity, two errors</h2>
-    <p>Start one qubit in |0⟩ and apply a slightly faulty X gate again and again. In one model the fault is a rare random flip. In the other, every gate rotates a little too far. Both have the same average gate fidelity. How often is the final readout wrong?</p>
-  </div>
-  <div class="exp-controls">
-    <label for="gates">Gates applied: <output id="n-out" for="gates">40</output></label>
-    <input type="range" id="gates" min="0" max="120" value="40" step="1">
-    <div class="jumps" role="group" aria-label="Jump to a number of gates">
-      <button type="button" data-n="9">9</button><button type="button" data-n="40">40</button><button type="button" data-n="75">75</button><button type="button" data-n="81">81</button>
-    </div>
-    <label for="fidelity" class="sel">Fidelity of one gate
-      <select id="fidelity"><option value="0.99">99%</option><option value="0.999" selected>99.9%</option><option value="0.9999">99.99%</option></select>
-    </label>
-  </div>
-  <div class="exp-body">
-    <figure class="plot-fig">
-      <figcaption>Chance of a wrong readout, by number of gates</figcaption>
-      <div class="plot"><svg aria-hidden="true" focusable="false"></svg></div>
-    </figure>
-    <div class="readouts">
-      <p id="target" class="target"></p>
-      <div class="readout">
-        <svg id="dial-fixed" class="dial fixed" viewBox="-58 -58 116 116" aria-hidden="true"><circle r="50"/><path class="trail"/><line class="vec"/><circle class="tip" r="5"/></svg>
-        <p><span class="key fixed">Fixed overrotation</span><b id="v-fixed"></b><span>The arrow rotates by the same angle on each step.</span></p>
-      </div>
-      <div class="readout">
-        <svg id="dial-random" class="dial random" viewBox="-58 -58 116 116" aria-hidden="true"><circle r="50"/><path class="trail"/><line class="vec"/><circle class="tip" r="5"/></svg>
-        <p><span class="key random">Random flips</span><b id="v-random"></b><span>The arrow shrinks as the readout approaches a coin toss.</span></p>
-      </div>
-    </div>
-  </div>
-  <p class="crossing" id="crossing" role="status"></p>
-  <p class="prose">Try 81 gates at 99.9%. The fixed error has turned almost full circle and the readout looks nearly perfect. A test at that one length would tell you the gate is fine.</p>
-  <noscript><p>With F = 99.9% and 40 gates, random flips give a wrong readout about 5.66% of the time and the fixed overrotation about 99.95% of the time. They first reach 10% error at 75 and 9 gates.</p></noscript>
-  <details>
-    <summary>Formulas and assumptions</summary>
-    <div class="prose">
-      <p>Both models are matched to one average gate fidelity <i>F</i>. For one qubit, the matching flip probability is</p>
-      <math display="block"><mi>p</mi><mo>=</mo><mfrac><mrow><mn>3</mn><mo>(</mo><mn>1</mn><mo>−</mo><mi>F</mi><mo>)</mo></mrow><mn>2</mn></mfrac></math>
-      <p>At the chosen fidelity, <i>p</i> = <span id="p-out">0.0015</span>, and the overrotation is <span id="theta-out">4.44</span>° per gate. After <i>n</i> gates the chance of a wrong readout is</p>
-      <math display="block"><msub><mi>P</mi><mtext>random</mtext></msub><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>p</mi><mo>)</mo></mrow><mi>n</mi></msup></mrow><mn>2</mn></mfrac></math>
-      <math display="block"><msub><mi>P</mi><mtext>fixed</mtext></msub><mo>=</mo><msup><mi>sin</mi><mn>2</mn></msup><mo>(</mo><mi>n</mi><mo>⋅</mo><mi>arcsin</mi><msqrt><mi>p</mi></msqrt><mo>)</mo></math>
-      <ul>
-        <li>The readout is compared with the ideal X<sup><i>n</i></sup>, so the correct result is |0⟩ after an even number of gates and |1⟩ after an odd number.</li>
-        <li>The random model adds an independent extra X with probability <i>p</i> after each gate.</li>
-        <li>The fixed model turns about the X axis by the same extra angle θ every time, with sin²(θ/2) = <i>p</i>.</li>
-        <li>State preparation and readout are perfect. There is no decay, drift or crosstalk.</li>
-        <li>These are simulations. Real hardware can combine both kinds of error.</li>
-      </ul>
-    </div>
-  </details>
-  <details>
-    <summary>Values and gate-by-gate check</summary>
-    <p class="prose">The last column recomputes each row in your browser by applying the gates one at a time, without the formulas.</p>
-    <div class="scroll" tabindex="0" role="region" aria-label="Values and check"><table>
-      <thead><tr><th scope="col">Gates</th><th scope="col">Correct result</th><th scope="col">Random flips, wrong</th><th scope="col">Fixed overrotation, wrong</th><th scope="col">Gate by gate</th></tr></thead>
-      <tbody id="samples"></tbody>
-    </table></div>
-  </details>
-</section>
-
-<section id="evidence" class="wrap evidence" aria-labelledby="ev-h">
-<!-- evidence:start -->
-  <h2 id="ev-h">What the record leaves out</h2>
-  <div class="ev-body">
-    <div class="scroll" tabindex="0" role="region" aria-label="Notes by month and topic"><table class="matrix">
-      <caption>Notes per month by main topic</caption>
-      <thead><tr><td></td><th scope="col" class="silent"><abbr title="January">J<span>an</span></abbr></th><th scope="col"><abbr title="February">F<span>eb</span></abbr></th><th scope="col" class="silent"><abbr title="March">M<span>ar</span></abbr></th><th scope="col" class="silent"><abbr title="April">A<span>pr</span></abbr></th><th scope="col" class="silent"><abbr title="May">M<span>ay</span></abbr></th><th scope="col"><abbr title="June">J<span>un</span></abbr></th><th scope="col"><abbr title="July">J<span>ul</span></abbr></th><th scope="col"><abbr title="August">A<span>ug</span></abbr></th><th scope="col"><abbr title="September">S<span>ep</span></abbr></th><th scope="col"><abbr title="October">O<span>ct</span></abbr></th><th scope="col"><abbr title="November">N<span>ov</span></abbr></th><th scope="col"><abbr title="December">D<span>ec</span></abbr></th><th scope="col">All</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Algorithms</th><td class="silent"><span class="none">0</span></td><td><i style="--n:1">1</i></td><td class="silent"><span class="none">0</span></td><td class="silent"><span class="none">0</span></td><td class="silent"><span class="none">0</span></td><td><span class="none">0</span></td><td><i style="--n:1">1</i></td><td><span class="none">0</span></td><td><i style="--n:1">1</i></td><td><i style="--n:1">1</i></td><td><span class="none">0</span></td><td><span class="none">0</span></td><td>4</td></tr>
-        <tr><th scope="row">Error correction</th><td class="silent"><span class="none">0</span></td><td><span class="none">0</span></td><td class="silent"><span class="none">0</span></td><td class="silent"><span class="none">0</span></td><td class="silent"><span class="none">0</span></td><td><span class="none">0</span></td><td><span class="none">0</span></td><td><span class="none">0</span></td><td><span class="none">0</span></td><td><i style="--n:1">1</i></td><td><span class="none">0</span></td><td><span class="none">0</span></td><td>1</td></tr>
-        <tr><th scope="row">Software</th><td class="silent"><span class="none">0</span></td><td><span class="none">0</span></td><td class="silent"><span class="none">0</span></td><td class="silent"><span class="none">0</span></td><td class="silent"><span class="none">0</span></td><td><i style="--n:1">1</i></td><td><span class="none">0</span></td><td><i style="--n:1">1</i></td><td><span class="none">0</span></td><td><span class="none">0</span></td><td><i style="--n:1">1</i></td><td><span class="none">0</span></td><td>3</td></tr>
-        <tr><th scope="row">Explaining</th><td class="silent"><span class="none">0</span></td><td><span class="none">0</span></td><td class="silent"><span class="none">0</span></td><td class="silent"><span class="none">0</span></td><td class="silent"><span class="none">0</span></td><td><span class="none">0</span></td><td><span class="none">0</span></td><td><i style="--n:1">1</i></td><td><span class="none">0</span></td><td><span class="none">0</span></td><td><i style="--n:1">1</i></td><td><i style="--n:1">1</i></td><td>3</td></tr>
-      </tbody>
-    </table></div>
-    <div class="gaps">
-      <p>Four months have no selected notes (January, March, April and May). The longest gap is <b>142 days</b>, from 1 February to 23 June. The gaps reflect which records I chose to include.</p>
-      <p><b>6 of 11</b> notes state a result as a number. The others describe a fix, a tool or a lesson, and you need to open the source to judge them.</p>
-      <p>The sources include 4 commits, 4 pull requests, 2 articles and 1 report.</p>
-      <p class="fine">Computed from <a href="data/entries.json">entries.json</a> by a local script. The <a href="https://github.com/dorakingx/a-year-in-qubits/tree/main/snowflake">Snowflake SQL</a> was checked locally using SQLGlot and DuckDB. Running it on Snowflake requires a separate account.</p>
-    </div>
-  </div>
-<!-- evidence:end -->
-</section>
-
-<section id="ask" class="wrap ask" aria-labelledby="ask-h">
-  <h2 id="ask-h">Ask the archive</h2>
-  <div class="ask-body" hidden>
-    <form id="ask-form">
-      <label for="q">Search the eleven notes</label>
-      <div class="ask-row"><input id="q" name="q" type="search" maxlength="300" autocomplete="off" enterkeyhint="search"><button type="submit" id="search">Search</button><button type="button" id="gemini" hidden>Ask Gemini</button></div>
-    </form>
-    <div class="examples" role="group" aria-label="Example searches">
-      <button type="button">Which notes are about error correction?</button>
-      <button type="button">What did feedback add in GSoC?</button>
-      <button type="button">What is open source?</button>
-    </div>
-    <p id="engine" class="fine">Search runs entirely in this browser. You can also <a href="https://github.com/dorakingx/a-year-in-qubits#readme">run the optional Gemini version locally</a>.</p>
-    <div id="answer" role="status"></div>
-  </div>
-  <noscript><p>Search needs JavaScript. All notes are listed at the top of this page.</p></noscript>
-</section>
-
-<section id="capsule" class="wrap capsule" aria-labelledby="cap-h">
-  <h2 id="cap-h">A time capsule you can check</h2>
-  <div class="cap-body">
-    <div>
-      <p>The notes are also stored as one <a href="capsule/capsule.json">canonical JSON file</a>. Its SHA-256 fingerprint is below. The same fingerprint sits in the memo of an <a href="capsule/memo.json">unsigned Solana transaction</a> that was built offline.</p>
-<!-- hash:start -->
-      <p class="hash"><code id="hash">5d923d2a1fbc5842a9cb7317a1cff02e58b301303dfe6189545357b03576cc4d</code></p>
-<!-- hash:end -->
-      <div class="controls-row" id="cap-controls" hidden>
-        <button type="button" id="verify">Check it in this browser</button>
-        <button type="button" id="tamper">Change one character and check again</button>
-      </div>
-      <div role="status"><ul id="checks"></ul></div>
-    </div>
-    <div>
-      <p>To check it yourself, download <a href="capsule/capsule.json" download>capsule.json</a> and <a href="capsule/capsule.sha256" download>capsule.sha256</a> into one folder and run:</p>
-      <pre><code>sha256sum -c capsule.sha256</code></pre>
-      <p>A match confirms the file agrees with the fingerprint on this page. Check the original sources for dates and results. Anyone able to replace both files could also change the fingerprint.</p>
-      <p>The transaction was never signed, simulated or sent, and nothing is recorded on Solana. Its fee payer and blockhash are zeros, so it cannot be sent as it is.</p>
-    </div>
   </div>
 </section>
 </main>
-
 <footer class="wrap">
-  <p>A project by Doraking. I used Claude Code and ChatGPT to turn my public project records into this site, draft the notes and test the code.</p>
-  <p><a href="https://github.com/dorakingx/a-year-in-qubits">Code and data</a> <a href="data/entries.json">entries.json</a> <a href="https://thequantuminformation.com">The Quantum Information</a></p>
+  <p class="end">See you in 2027.</p>
+  <p class="links"><a href="notes.html">Sources, methods and an experiment</a><a href="https://github.com/dorakingx/a-year-in-qubits">Code for this page</a><a href="https://dev.to/doraking">Articles on DEV</a></p>
+  <p class="fine">Made by Doraking. I used Claude Code and ChatGPT to turn my public project records into this site, write the text and test the code. Many of these projects were built with AI assistants too. Screens were captured on 31 December 2026 or come from each project’s own page. Most blockchain projects are prototypes that use test networks or sample data.</p>
 </footer>
 </body>
 </html>

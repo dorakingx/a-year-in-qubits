@@ -6,7 +6,6 @@
       "by_topic": {
         "algorithms": 0,
         "error-correction": 0,
-        "software": 0,
         "explaining": 0
       }
     },
@@ -16,7 +15,6 @@
       "by_topic": {
         "algorithms": 1,
         "error-correction": 0,
-        "software": 0,
         "explaining": 0
       }
     },
@@ -26,7 +24,6 @@
       "by_topic": {
         "algorithms": 0,
         "error-correction": 0,
-        "software": 0,
         "explaining": 0
       }
     },
@@ -36,7 +33,6 @@
       "by_topic": {
         "algorithms": 0,
         "error-correction": 0,
-        "software": 0,
         "explaining": 0
       }
     },
@@ -46,17 +42,15 @@
       "by_topic": {
         "algorithms": 0,
         "error-correction": 0,
-        "software": 0,
         "explaining": 0
       }
     },
     {
       "month": "2026-06",
-      "total": 1,
+      "total": 0,
       "by_topic": {
         "algorithms": 0,
         "error-correction": 0,
-        "software": 1,
         "explaining": 0
       }
     },
@@ -66,17 +60,15 @@
       "by_topic": {
         "algorithms": 1,
         "error-correction": 0,
-        "software": 0,
         "explaining": 0
       }
     },
     {
       "month": "2026-08",
-      "total": 2,
+      "total": 1,
       "by_topic": {
         "algorithms": 0,
         "error-correction": 0,
-        "software": 1,
         "explaining": 1
       }
     },
@@ -86,7 +78,6 @@
       "by_topic": {
         "algorithms": 1,
         "error-correction": 0,
-        "software": 0,
         "explaining": 0
       }
     },
@@ -96,17 +87,15 @@
       "by_topic": {
         "algorithms": 1,
         "error-correction": 1,
-        "software": 0,
         "explaining": 0
       }
     },
     {
       "month": "2026-11",
-      "total": 2,
+      "total": 1,
       "by_topic": {
         "algorithms": 0,
         "error-correction": 0,
-        "software": 1,
         "explaining": 1
       }
     },
@@ -116,7 +105,6 @@
       "by_topic": {
         "algorithms": 0,
         "error-correction": 0,
-        "software": 0,
         "explaining": 1
       }
     }
@@ -124,13 +112,8 @@
   "gaps": [
     {
       "from": "2026-02-01",
-      "to": "2026-06-23",
-      "days": 142
-    },
-    {
-      "from": "2026-06-23",
       "to": "2026-07-16",
-      "days": 23
+      "days": 165
     },
     {
       "from": "2026-07-16",
@@ -139,13 +122,8 @@
     },
     {
       "from": "2026-08-07",
-      "to": "2026-08-13",
-      "days": 6
-    },
-    {
-      "from": "2026-08-13",
       "to": "2026-09-21",
-      "days": 39
+      "days": 45
     },
     {
       "from": "2026-09-21",
@@ -164,31 +142,26 @@
     },
     {
       "from": "2026-11-09",
-      "to": "2026-11-27",
-      "days": 18
-    },
-    {
-      "from": "2026-11-27",
       "to": "2026-12-20",
-      "days": 23
+      "days": 41
     }
   ],
   "longest_gap": {
     "from": "2026-02-01",
-    "to": "2026-06-23",
-    "days": 142
+    "to": "2026-07-16",
+    "days": 165
   },
   "evidence": [
     {
-      "evidence": "commit",
-      "count": 4
-    },
-    {
       "evidence": "pull request",
-      "count": 4
+      "count": 3
     },
     {
       "evidence": "article",
+      "count": 2
+    },
+    {
+      "evidence": "commit",
       "count": 2
     },
     {
@@ -197,12 +170,10 @@
     }
   ],
   "quantified": {
-    "yes": 6,
-    "total": 11,
+    "yes": 5,
+    "total": 8,
     "missing": [
       "raw-qft-distance",
-      "metrics-in-common",
-      "output-graphs",
       "qsimcity",
       "q11-emergency"
     ]

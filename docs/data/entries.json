@@ -2,12 +2,11 @@
   "title": "A Year in Qubits",
   "author": "Doraking",
   "year": 2026,
-  "version": 1,
+  "version": 2,
   "date_note": "Dates refer to the records shown here. I use UTC for commits and pull requests, and Japan time for my QHack entry.",
   "topics": {
     "algorithms": "Algorithms",
     "error-correction": "Error correction",
-    "software": "Software",
     "explaining": "Explaining"
   },
   "entries": [
@@ -22,33 +21,37 @@
       "note": "At iQuHACK I found a problem in the way I scored my circuit. I changed the evaluator to check the raw quantum Fourier transform before trying to optimize it.",
       "measured": "How closely the circuit matched the target transformation with the gates allowed in the Superquantum challenge.",
       "limit": "To measure an improvement in synthesis, I would have to score the old and new circuits with the same evaluator.",
-      "source": "https://github.com/dorakingx/iquhack2026-superquantum/commit/12d2374ea505483d781dee0f1f83475235b8306b"
-    },
-    {
-      "id": "metrics-in-common",
-      "date": "2026-06-23",
-      "title": "Same metric name, nothing to compare",
-      "topic": "software",
-      "also": null,
-      "evidence": "pull request",
-      "quantified": false,
-      "note": "The KetQat SDK began rejecting comparisons whose metric coordinates do not overlap, even when the metric names match.",
-      "measured": "For two error correction runs, I checked whether their code distances and physical error rates overlapped at any point.",
-      "limit": "Even at a common point, the noise models and experiment settings matter.",
-      "source": "https://github.com/ketqat/ketqat-sdk/pull/10"
+      "source": "https://github.com/dorakingx/iquhack2026-superquantum/commit/12d2374ea505483d781dee0f1f83475235b8306b",
+      "number": {
+        "mark": "wrong",
+        "shown": "Final",
+        "claim": "My commit message said “Final submission”.",
+        "pen": "9 more",
+        "correction": "Nine more commits followed.",
+        "source": "https://github.com/dorakingx/iquhack2026-superquantum/commits",
+        "label": "commit, according to my message"
+      }
     },
     {
       "id": "output-graphs",
       "date": "2026-07-16",
-      "title": "The graphs Git was hiding",
+      "title": "82 quantum states that were really 60",
       "topic": "algorithms",
       "also": null,
       "evidence": "pull request",
-      "quantified": false,
-      "note": "The graphs were on disk, but a .gitignore rule hid them from readers of LLM-VQC. I narrowed the rule so the old figures and their circuit would travel with the code.",
-      "measured": "I checked what someone else could see in a fresh checkout.",
-      "limit": "A reader still needs the experiment settings to reproduce those curves.",
-      "source": "https://github.com/dorakingx/llm-vqc/pull/1"
+      "quantified": true,
+      "note": "My search over small circuits reported 82 unique two-qubit states. The correct count was 60. My code treated +0 and −0 as different numbers, so some states were counted twice. I fixed the count on 12 July. On 16 July I published the old graphs, clearly marked as invalid.",
+      "measured": "The number of physically different states reached by the circuit search, before and after the fix.",
+      "limit": "The archived graphs still show the wrong counts. They are kept as a record of the error and should not be cited.",
+      "source": "https://github.com/dorakingx/llm-vqc/pull/1",
+      "number": {
+        "mark": "wrong",
+        "shown": "82",
+        "claim": "I counted 82 quantum states.",
+        "pen": "60",
+        "correction": "There were 60. My code treated +0 and −0 as different numbers.",
+        "label": "quantum states I counted"
+      }
     },
     {
       "id": "qsimcity",
@@ -64,19 +67,6 @@
       "source": "https://github.com/dorakingx/QSimCity/pull/1"
     },
     {
-      "id": "classical-baseline",
-      "date": "2026-08-13",
-      "title": "A classical baseline in 14.38 ms",
-      "topic": "software",
-      "also": null,
-      "evidence": "commit",
-      "quantified": true,
-      "note": "KetQat Benchmarks timed the classical side. Simulating a 12-qubit H/CX/T circuit exactly in pure Python, on one Apple M2 Pro core, took 14.38 ms at best across five runs.",
-      "measured": "The shortest wall-clock time across five runs of a statevector simulation.",
-      "limit": "The timing applies to this circuit, machine and Python implementation. Changing any one of them could change the result.",
-      "source": "https://github.com/ketqat/ketqat-benchmarks/commit/533d61f1da635fe2d3f4517fc819574dd7b5ca7a"
-    },
-    {
       "id": "six-and-two",
       "date": "2026-09-21",
       "title": "Six out of six, then two out of six",
@@ -87,7 +77,15 @@
       "note": "In LLM-VQC, my Google Summer of Code (GSoC) project, I studied how a language model proposes quantum circuits. Without seeing earlier scores, its proposals beat random search on average in 6 of 6 variations. Iterative score feedback improved the average in only 2 of 6.",
       "measured": "Mean test fidelity of the discarded register in a quantum autoencoder, over 12 paired seeds per setting. At six qubits the mean fell from 0.9222 to 0.8728 with feedback.",
       "limit": "Only 4 of the 6 differences against random search reached nominal p < .05. The experiment compares search strategies for this task and makes no claim of quantum advantage.",
-      "source": "https://github.com/dorakingx/llm-vqc/blob/main/GSoC2026_FINAL_REPORT.md"
+      "source": "https://github.com/dorakingx/llm-vqc/blob/main/GSoC2026_FINAL_REPORT.md",
+      "number": {
+        "mark": "incomplete",
+        "shown": "6/6",
+        "claim": "An AI’s circuits beat random search in six settings out of six.",
+        "pen": "then 2/6",
+        "correction": "Then I showed it its own scores. The average improved in only two.",
+        "label": "settings where AI beat random"
+      }
     },
     {
       "id": "qldpc-layouts",
@@ -100,7 +98,15 @@
       "note": "My merged pull request to the qLDPC Challenge adds the first 2D-local layouts for 13 board entries. All 13 are bilayer layouts for existing codes. It was opened on 10 October and merged on 11 October (UTC).",
       "measured": "Which existing codes could also compete in the two-layer layout category.",
       "limit": "The original authors designed the codes. I contributed coordinates for placing their qubits and checks.",
-      "source": "https://github.com/unitaryfoundation/qldpc-challenge/pull/3067"
+      "source": "https://github.com/unitaryfoundation/qldpc-challenge/pull/3067",
+      "number": {
+        "mark": "incomplete",
+        "shown": "13",
+        "claim": "I added the first two-layer layouts for 13 codes.",
+        "pen": "not my codes",
+        "correction": "Other people designed every one of those codes.",
+        "label": "codes I made layouts for"
+      }
     },
     {
       "id": "qhack",
@@ -114,7 +120,15 @@
       "measured": "The count of accepted solutions and the final standings after the organizers’ audit.",
       "limit": "The published table groups ten teams together, so I can only give a range.",
       "source": "https://dev.to/doraking/an-ai-tutor-not-an-ai-coder-22-of-23-challenges-at-qhack-2026-lbo",
-      "more_source": "https://www.pennylane.ai/blog/2026/12/qhack-2026-highlights"
+      "more_source": "https://www.pennylane.ai/blog/2026/12/qhack-2026-highlights",
+      "number": {
+        "mark": "incomplete",
+        "shown": "22/23",
+        "claim": "I solved 22 challenges out of 23.",
+        "pen": "1 left blank",
+        "correction": "I found no honest route to the last one, so I left it blank.",
+        "label": "QHack challenges I solved"
+      }
     },
     {
       "id": "q11-emergency",
@@ -127,20 +141,16 @@
       "note": "Q11 Emergency teaches quantum error correction by decoding alarms. The player sees only the alarm checks, so several error patterns can look alike. Version 1.10 covers verification on IonQ, with one result card per Verify.",
       "measured": "Players see the alarms and try to infer which qubits need a correction.",
       "limit": "The verification panel illustrates a decoding decision. Comparing devices would take a separate benchmark.",
-      "source": "https://github.com/dorakingx/q11-emergency/commit/70031925c1781541e75510b80e71dbe52665e448"
-    },
-    {
-      "id": "open-catalog",
-      "date": "2026-11-27",
-      "title": "16 catalog products, free and open source",
-      "topic": "software",
-      "also": null,
-      "evidence": "commit",
-      "quantified": true,
-      "note": "KetQat SDK v0.4.0 made 16 catalog products free and open source.",
-      "measured": "I counted the catalog entries that people could download, run and inspect for free.",
-      "limit": "The release tells me what is available. I still need feedback from people trying to reproduce the examples.",
-      "source": "https://github.com/ketqat/ketqat-sdk/commit/e33088f02ba8bee3751030632ef4904dee4e60f7"
+      "source": "https://github.com/dorakingx/q11-emergency/commit/70031925c1781541e75510b80e71dbe52665e448",
+      "number": {
+        "mark": "wrong",
+        "shown": "Verified",
+        "claim": "I wrote that my game’s link to IonQ’s quantum service was verified.",
+        "pen": "never clicked",
+        "correction": "My automated tools couldn’t click the button, so I checked it another way. After I submitted, the button turned out to be broken.",
+        "source": "https://dev.to/doraking/q11-emergency-quantum-error-correction-as-a-fire-dispatch-game-qollab-x-ionq-hackathon-54p6",
+        "label": "my game’s quantum link"
+      }
     },
     {
       "id": "same-fidelity",
@@ -153,7 +163,15 @@
       "note": "For The Quantum Information, I wrote about two errors that have the same 99.9% gate fidelity but accumulate very differently.",
       "measured": "How the probability of a wrong readout changes as the gate repeats.",
       "limit": "This synthetic experiment assumes a single qubit and two idealized error models.",
-      "source": "https://thequantuminformation.com/p/gate-fidelity-99-9-coherent-error-40-repetitions"
+      "source": "https://thequantuminformation.com/p/gate-fidelity-99-9-coherent-error-40-repetitions",
+      "number": {
+        "mark": "incomplete",
+        "shown": "99.9%",
+        "claim": "Two quantum gates each score 99.9%.",
+        "pen": "one fails",
+        "correction": "Repeat them 40 times and one is almost always wrong.",
+        "label": "the score of both quantum gates"
+      }
     }
   ]
 }
