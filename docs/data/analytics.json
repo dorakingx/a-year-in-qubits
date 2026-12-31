@@ -1,0 +1,210 @@
+{
+  "months": [
+    {
+      "month": "2026-01",
+      "total": 0,
+      "by_topic": {
+        "algorithms": 0,
+        "error-correction": 0,
+        "software": 0,
+        "explaining": 0
+      }
+    },
+    {
+      "month": "2026-02",
+      "total": 1,
+      "by_topic": {
+        "algorithms": 1,
+        "error-correction": 0,
+        "software": 0,
+        "explaining": 0
+      }
+    },
+    {
+      "month": "2026-03",
+      "total": 0,
+      "by_topic": {
+        "algorithms": 0,
+        "error-correction": 0,
+        "software": 0,
+        "explaining": 0
+      }
+    },
+    {
+      "month": "2026-04",
+      "total": 0,
+      "by_topic": {
+        "algorithms": 0,
+        "error-correction": 0,
+        "software": 0,
+        "explaining": 0
+      }
+    },
+    {
+      "month": "2026-05",
+      "total": 0,
+      "by_topic": {
+        "algorithms": 0,
+        "error-correction": 0,
+        "software": 0,
+        "explaining": 0
+      }
+    },
+    {
+      "month": "2026-06",
+      "total": 1,
+      "by_topic": {
+        "algorithms": 0,
+        "error-correction": 0,
+        "software": 1,
+        "explaining": 0
+      }
+    },
+    {
+      "month": "2026-07",
+      "total": 1,
+      "by_topic": {
+        "algorithms": 1,
+        "error-correction": 0,
+        "software": 0,
+        "explaining": 0
+      }
+    },
+    {
+      "month": "2026-08",
+      "total": 2,
+      "by_topic": {
+        "algorithms": 0,
+        "error-correction": 0,
+        "software": 1,
+        "explaining": 1
+      }
+    },
+    {
+      "month": "2026-09",
+      "total": 1,
+      "by_topic": {
+        "algorithms": 1,
+        "error-correction": 0,
+        "software": 0,
+        "explaining": 0
+      }
+    },
+    {
+      "month": "2026-10",
+      "total": 2,
+      "by_topic": {
+        "algorithms": 1,
+        "error-correction": 1,
+        "software": 0,
+        "explaining": 0
+      }
+    },
+    {
+      "month": "2026-11",
+      "total": 2,
+      "by_topic": {
+        "algorithms": 0,
+        "error-correction": 0,
+        "software": 1,
+        "explaining": 1
+      }
+    },
+    {
+      "month": "2026-12",
+      "total": 1,
+      "by_topic": {
+        "algorithms": 0,
+        "error-correction": 0,
+        "software": 0,
+        "explaining": 1
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "from": "2026-02-01",
+      "to": "2026-06-23",
+      "days": 142
+    },
+    {
+      "from": "2026-06-23",
+      "to": "2026-07-16",
+      "days": 23
+    },
+    {
+      "from": "2026-07-16",
+      "to": "2026-08-07",
+      "days": 22
+    },
+    {
+      "from": "2026-08-07",
+      "to": "2026-08-13",
+      "days": 6
+    },
+    {
+      "from": "2026-08-13",
+      "to": "2026-09-21",
+      "days": 39
+    },
+    {
+      "from": "2026-09-21",
+      "to": "2026-10-10",
+      "days": 19
+    },
+    {
+      "from": "2026-10-10",
+      "to": "2026-10-22",
+      "days": 12
+    },
+    {
+      "from": "2026-10-22",
+      "to": "2026-11-09",
+      "days": 18
+    },
+    {
+      "from": "2026-11-09",
+      "to": "2026-11-27",
+      "days": 18
+    },
+    {
+      "from": "2026-11-27",
+      "to": "2026-12-20",
+      "days": 23
+    }
+  ],
+  "longest_gap": {
+    "from": "2026-02-01",
+    "to": "2026-06-23",
+    "days": 142
+  },
+  "evidence": [
+    {
+      "evidence": "commit",
+      "count": 4
+    },
+    {
+      "evidence": "pull request",
+      "count": 4
+    },
+    {
+      "evidence": "article",
+      "count": 2
+    },
+    {
+      "evidence": "report",
+      "count": 1
+    }
+  ],
+  "quantified": {
+    "yes": 6,
+    "total": 11,
+    "missing": [
+      "raw-qft-distance",
+      "metrics-in-common",
+      "output-graphs",
+      "qsimcity",
+      "q11-emergency"
+    ]
+  }
+}
