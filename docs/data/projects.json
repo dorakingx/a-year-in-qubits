@@ -14,7 +14,7 @@
       "name": "iQuHACK: Superquantum",
       "kind": "quantum",
       "date": "2026-02-01",
-      "what": "Eleven quantum operations rebuilt from a tiny set of gates, over a hackathon weekend.",
+      "what": "Trying to rebuild eleven quantum operations from a tiny set of gates, over a hackathon weekend.",
       "url": "https://github.com/dorakingx/iquhack2026-superquantum",
       "code": "https://github.com/dorakingx/iquhack2026-superquantum",
       "commits": 30,
